@@ -49,7 +49,8 @@ const END = sceneEnd('s07-mobilidade');
 /* --------------------------------- staging --------------------------------- */
 
 const useStaging = (v: boolean) => {
-  const PH: V3 = [3400, 0, -1400];
+  // the phone waits right behind the report: the camera passes through the report to find it
+  const PH: V3 = [0, 60, -1700];
   // studio set: everything rests on one floor (no floating devices)
   const FY = PH[1] + PHONE.h / 2;
   const LP: V3 = v ? [PH[0] - 1700, FY - LAPTOP.h / 2 - 4, PH[2] - 350] : [PH[0] - 2500, FY - LAPTOP.h / 2 - 4, PH[2] - 400];
@@ -137,42 +138,55 @@ export const S06S07Connected: React.FC<{from: number}> = ({from}) => {
   const {PH, LP, TB, FY, feed, kpis} = useStaging(v);
   const d0 = v ? 1500 : 1350;
   const dPh = v ? 1750 : 1250; // phone medium shot
-  const dClose = v ? 760 : 700; // chat close-up
+  const dMed = v ? 1380 : 1000; // reading distance for the chat (no tight close-up)
   const lift = v ? -300 : -120; // compose the phone below the titles
   // close-ups always frame the WHOLE device (no cropped sides)
-  const lp18 = rotY(22, v ? 3100 : 2150);
+  const lp18 = rotY(22, v ? 4000 : 2400);
   const dIM = v ? 3600 : 2500;
-  const mid: V3 = [v ? PH[0] - 800 : PH[0] - 1150, FY - 700, PH[2] - 700];
-  const wide: V3 = add(mid, [0, v ? -500 : -380, v ? 5200 : 4100]);
+  const mid: V3 = [v ? PH[0] - 980 : PH[0] - 1250, FY - 700, PH[2] - 700];
+  const wide: V3 = add(mid, [0, v ? -560 : -400, v ? 6900 : 4800]);
+  // devices choreography (frames) — unhurried, one device per shot
+  const D_WIDE = DEVICES + 84;
+  const D_IM1 = DEVICES + 144;
+  const D_IM1_END = DEVICES + 252;
+  const D_LAP = DEVICES + 288;
+  const D_LAP_END = DEVICES + 402;
+  const D_PH = DEVICES + 438;
+  const D_PH_END = DEVICES + 516;
+  const D_IM2 = DEVICES + 552;
+  const D_IM2_END = DEVICES + 642;
+  const D_FINAL = DEVICES + 696;
   const keys: SmoothKey[] = [
     {f: from, pos: [140, -60, d0 + 500], target: [0, 0, 0], lens: 38, aperture: 0.7},
     {f: CLOCK - 12, pos: [-90, 30, d0], target: [0, 20, 0], lens: 38, aperture: 0.9},
     {f: EIGHT, pos: [0, -30, d0 - 200], target: [0, -20, 300], lens: 40, focus: d0 - 200 - 300, aperture: 1.4},
     {f: REPORT_T + 20, pos: [20, 40, d0 + 150], target: [0, 40, 300], lens: 40, aperture: 1},
-    {f: SEND, pos: [40, 20, d0], target: [0, 20, 300], lens: 40, aperture: 1},
-    // follow the report to the phone (crane arc)
-    {f: SEND + 30, pos: [PH[0] * 0.45, -560, PH[2] * 0.45 + 1150], target: [PH[0] * 0.5, -300, PH[2] * 0.5], lens: 40, roll: -2, aperture: 0.8},
-    {f: NOTIFY - 4, pos: add(PH, [-140, lift, dPh]), target: add(PH, [0, lift * 0.85, 0]), lens: 40, aperture: 1.3},
-    // the message is opened: cinematic push-in
-    {f: OPEN + 24, pos: add(PH, [0, -10, dClose]), target: add(PH, [0, 0, 0]), lens: 40, aperture: 1.6},
-    {f: S7 - 10, pos: add(PH, [30, -20, dClose - 30]), target: add(PH, [0, 0, 0]), lens: 40, aperture: 1.6},
+    {f: SEND - 6, pos: [0, 20, d0 - 150], target: [0, 20, 300], lens: 40, aperture: 1},
+    // dolly through the dissolving report onto the phone behind it
+    {f: NOTIFY - 8, pos: add(PH, [0, lift, dPh]), target: add(PH, [0, lift * 0.85, 0]), lens: 40, aperture: 1.2, stop: true},
+    // the message is opened: a gentle approach, never a tight close-up
+    {f: OPEN + 34, pos: add(PH, [0, lift * 0.6, dMed]), target: add(PH, [0, lift * 0.5, 0]), lens: 40, aperture: 1.3},
+    {f: S7 - 10, pos: add(PH, [50, lift * 0.6, dMed - 40]), target: add(PH, [0, lift * 0.5, 0]), lens: 40, aperture: 1.3},
     // pull back: home screen, tap, the system opens
     {f: HOME + 10, pos: add(PH, [0, lift, dPh - 120]), target: add(PH, [0, lift * 0.85, 0]), lens: 40, aperture: 1.3},
     {f: APP + 40, pos: add(PH, [-90, lift, dPh - 220]), target: add(PH, [0, lift * 0.85, 0]), lens: 40, aperture: 1.3},
     // orbit: the place changes around the phone
     {f: ENV + 100, pos: add(PH, add(rotY(34, dPh), [0, lift - 40, 0])), target: add(PH, [0, lift * 0.85, 0]), lens: 42, aperture: 1.4},
-    // reveal the studio: desktop centre, notebook left, phone right
-    {f: DEVICES + 50, pos: wide, target: mid, lens: 36, aperture: 0.7, stop: true},
-    // zoom into the desktop
-    {f: DEVICES + 110, pos: add(TB, [160, -120, dIM]), target: add(TB, [0, 150, 0]), lens: 40, aperture: 0.6},
-    // one sale flows through the devices: notebook → phone → desktop
-    {f: SALE - 8, pos: add(LP, add(lp18, [0, -520, 0])), target: add(LP, [0, 260, 320]), lens: 40, aperture: 0.6, stop: true},
-    {f: STOCK + 16, pos: add(LP, add(lp18, [60, -500, -160])), target: add(LP, [0, 260, 320]), lens: 40, aperture: 0.6},
-    {f: NOTE + 8, pos: add(PH, [140, -80, v ? 1550 : 1150]), target: add(PH, [0, -90, 0]), lens: 40, aperture: 1.3, stop: true},
-    {f: TABLET_T + 22, pos: add(TB, [160, -120, dIM - 150]), target: add(TB, [0, 150, 0]), lens: 40, aperture: 0.6, stop: true},
-    // final composition: zoom out, slow orbit around the integrated set
-    {f: FINAL + 40, pos: add(wide, [-260, 0, 0]), target: mid, lens: 36, aperture: 0.7},
-    {f: END + 20, pos: add(wide, [240, 40, -160]), target: mid, lens: 36, aperture: 0.7},
+    // reveal the studio (devices appear only once the frame holds them entirely)
+    {f: D_WIDE, pos: wide, target: mid, lens: 36, aperture: 0.7, stop: true},
+    {f: D_WIDE + 24, pos: add(wide, [60, 0, -60]), target: mid, lens: 36, aperture: 0.7, stop: true},
+    // each device gets its own full-frame shot; the others are out of scene
+    {f: D_IM1, pos: add(TB, [160, -120, dIM]), target: add(TB, [0, 150, 0]), lens: 40, aperture: 0.6, stop: true},
+    {f: D_IM1_END, pos: add(TB, [60, -100, dIM - 260]), target: add(TB, [0, 150, 0]), lens: 40, aperture: 0.6, stop: true},
+    {f: D_LAP, pos: add(LP, add(lp18, [-120, -560, 0])), target: add(LP, [-80, 260, 320]), lens: 40, aperture: 0.6, stop: true},
+    {f: D_LAP_END, pos: add(LP, add(lp18, [-200, -550, -120])), target: add(LP, [-80, 260, 320]), lens: 40, aperture: 0.6, stop: true},
+    {f: D_PH, pos: add(PH, [120, -80, v ? 1600 : 1200]), target: add(PH, [0, -90, 0]), lens: 40, aperture: 1.2, stop: true},
+    {f: D_PH_END, pos: add(PH, [40, -80, v ? 1500 : 1130]), target: add(PH, [0, -90, 0]), lens: 40, aperture: 1.2, stop: true},
+    {f: D_IM2, pos: add(TB, [160, -120, dIM]), target: add(TB, [0, 150, 0]), lens: 40, aperture: 0.6, stop: true},
+    {f: D_IM2_END, pos: add(TB, [60, -100, dIM - 260]), target: add(TB, [0, 150, 0]), lens: 40, aperture: 0.6, stop: true},
+    // final composition: the integrated set, slow orbit
+    {f: D_FINAL, pos: add(wide, [-200, 0, 0]), target: mid, lens: 36, aperture: 0.7, stop: true},
+    {f: END + 20, pos: add(wide, [220, 30, -140]), target: mid, lens: 36, aperture: 0.7},
   ];
   const cam = camSmooth(f, keys, 2);
 
@@ -186,7 +200,7 @@ export const S06S07Connected: React.FC<{from: number}> = ({from}) => {
   const build = prog(f, REPORT_T, SEND - 6, EASE.linear);
   const toCapsule = EASE.inOut(prog(f, SEND - 8, SEND + 10, EASE.linear));
   const fly = EASE.inOut(prog(f, SEND + 6, NOTIFY - 6, EASE.linear));
-  const capsuleOn = f >= SEND && f < NOTIFY;
+  const capsuleOn = false;
   const capPos: V3 = [lerp(0, PH[0], fly), lerp(40, PH[1] - 120, fly) - Math.sin(fly * Math.PI) * 420, lerp(300, PH[2] + 40, fly)];
 
   /* ------------------------------ phone screen ------------------------------- */
@@ -238,19 +252,20 @@ export const S06S07Connected: React.FC<{from: number}> = ({from}) => {
     </div>
   );
   const phoneIn = EASE.out(prog(f, SEND + 10, NOTIFY - 10, EASE.linear));
-  const devIn = (d: number) => EASE.out(prog(f, DEVICES + d, DEVICES + d + 60, EASE.linear));
-  // isolation: while one device is in close-up, the others step out of frame softly
-  const iso = (a: number, b: number) => prog(f, a - 18, a, EASE.inOut) * (1 - prog(f, b, b + 18, EASE.inOut));
-  const isoMon = Math.max(iso(DEVICES + 80, SALE - 38), iso(TABLET_T - 12, FINAL + 6));
-  const isoLap = iso(SALE - 30, NOTE - 30);
-  const isoPh = iso(NOTE - 18, TABLET_T - 24);
-  const showLap = 1 - Math.max(isoMon, isoPh);
-  const showMon = 1 - Math.max(isoLap, isoPh);
-  const showPh = f < DEVICES ? 1 : 1 - Math.max(isoMon, isoLap);
+  const devIn = (_d: number) => 1;
+  // visibility windows: a device is only on screen when the frame holds it entirely
+  const win = (inA: number, inB: number, outA: number, outB: number) => prog(f, inA, inB, EASE.inOut) * (1 - prog(f, outA, outB, EASE.inOut));
+  const showMon = Math.max(win(DEVICES + 60, DEVICES + 90, D_IM1_END, D_IM1_END + 12), win(D_IM2 - 12, D_IM2 + 4, END + 999, END + 1000));
+  const showLap = Math.max(win(DEVICES + 66, DEVICES + 96, D_WIDE + 16, D_WIDE + 28), win(D_LAP - 12, D_LAP + 4, D_LAP_END, D_LAP_END + 12), win(D_FINAL - 4, D_FINAL + 16, END + 999, END + 1000));
+  const showPh = Math.max(1 - prog(f, D_WIDE + 16, D_WIDE + 28, EASE.inOut), win(D_PH - 12, D_PH + 4, D_PH_END, D_PH_END + 12), win(D_FINAL - 4, D_FINAL + 16, END + 999, END + 1000));
   const envMix = prog(f, ENV, ENV + 90, EASE.inOut);
   const envStrength = prog(f, SEND + 20, NOTIFY, EASE.inOut) * (1 - prog(f, DEVICES - 30, DEVICES + 40, EASE.inOut));
   const studio = prog(f, DEVICES - 40, DEVICES + 40, EASE.inOut);
-  const phoneRy = -8 + Math.sin(prog(f, ENV, DEVICES, EASE.linear) * Math.PI) * 10;
+  // the phone is never static: a slow float, side to side
+  const floatK = f < DEVICES ? 1 : 0.4;
+  const phoneRy = -6 + Math.sin(f / 46) * 8 * floatK;
+  const phoneBob = Math.sin(f / 38) * 12 * floatK;
+  const phoneRz = Math.sin(f / 57) * 1.4 * floatK;
   const wordPool = (a: number, b: number) => prog(f, a - 20, a + 10) * (1 - prog(f, b, b + 30));
 
   return (
@@ -293,8 +308,8 @@ export const S06S07Connected: React.FC<{from: number}> = ({from}) => {
               </Plane>
             ) : null}
             {/* the report, built in front of the viewer */}
-            {build > 0 && toCapsule < 1 ? (
-              <Plane x={0} y={40} z={300} w={620} h={700} scale={lerp(1, 0.12, toCapsule)} opacity={EASE.out(clamp(build * 5)) * (1 - toCapsule)} sharp>
+            {build > 0 && f < SEND + 28 ? (
+              <Plane x={0} y={40} z={300} w={620} h={700} opacity={EASE.out(clamp(build * 5)) * (1 - prog(f, SEND - 8, SEND + 14, EASE.inOut))} sharp>
                 <ReportDoc w={620} h={700} build={build} />
               </Plane>
             ) : null}
@@ -324,9 +339,9 @@ export const S06S07Connected: React.FC<{from: number}> = ({from}) => {
           <Laptop x={LP[0]} y={LP[1]} z={LP[2] - (1 - devIn(0)) * 500} ry={22} opacity={devIn(0) * showLap} screen={<AppLaptop s={sync} w={LAPTOP.screenW} h={LAPTOP.screenH} />} />
         ) : null}
         {devIn(24) * showMon > 0.01 ? (
-          <Monitor x={TB[0]} y={TB[1]} z={TB[2] - (1 - devIn(24)) * 500} opacity={devIn(24) * showMon} screen={<DesktopDashboard s={sync} w={MONITOR.screenW} h={MONITOR.screenH} t={f - DEVICES} />} />
+          <Monitor x={TB[0]} y={TB[1]} z={TB[2] - (1 - devIn(24)) * 500} opacity={devIn(24) * showMon} screen={<DesktopDashboard s={sync} w={MONITOR.screenW} h={MONITOR.screenH} t={(f - DEVICES - 110) * 0.8} />} />
         ) : null}
-        {phoneIn * showPh > 0.01 ? <Phone x={PH[0]} y={PH[1] + (1 - phoneIn) * 200} z={PH[2]} ry={phoneRy} opacity={phoneIn * showPh} light={envMix} screen={phoneScreen} /> : null}
+        {phoneIn * showPh > 0.01 ? <Phone x={PH[0]} y={PH[1] + (1 - phoneIn) * 200 + phoneBob} z={PH[2]} ry={phoneRy} rz={phoneRz} opacity={phoneIn * showPh} light={envMix} screen={phoneScreen} /> : null}
       </CssWorld>
 
       {/* ---- strategic type (each with a local light falloff for contrast) ---- */}

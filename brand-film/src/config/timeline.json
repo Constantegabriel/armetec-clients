@@ -1,7 +1,7 @@
 {
  "_comment": "Fonte única de verdade para o tempo do filme (segundos). Lido pelo Remotion e por scripts/generate-audio.py (sound design). Ao gravar a narração, ajuste os tempos das falas e beats aqui e rode `npm run audio`.",
  "fps": 60,
- "durationSeconds": 92,
+ "durationSeconds": 95.94,
  "scenes": [
   {
    "id": "s01-valor-do-tempo",
@@ -36,17 +36,17 @@
   {
    "id": "s07-mobilidade",
    "start": 60.6,
-   "end": 76.6
+   "end": 80.54
   },
   {
    "id": "s08-resultados",
-   "start": 76.6,
-   "end": 85.6
+   "start": 80.54,
+   "end": 89.54
   },
   {
    "id": "s09-assinatura",
-   "start": 85.6,
-   "end": 92.0
+   "start": 89.54,
+   "end": 95.94
   }
  ],
  "beats": {
@@ -102,21 +102,21 @@
   "s07_open": 63.069,
   "s07_env": 64.349,
   "s07_devices": 66.543,
-  "s07_sale": 69.651,
-  "s07_stock": 70.383,
-  "s07_notify": 71.114,
-  "s07_tablet": 71.754,
-  "s07_final": 73.309,
-  "s08_menos": 76.9,
-  "s08_controle": 78.9,
-  "s08_produtividade": 80.9,
-  "s08_tempo": 82.9,
-  "s08_crescer": 84.2,
-  "s09_fade": 85.6,
-  "s09_lightLine": 86.24,
-  "s09_logo": 87.4,
-  "s09_slogan": 89.0,
-  "s09_black": 91.2
+  "s07_sale": 71.843,
+  "s07_stock": 72.443,
+  "s07_notify": 74.143,
+  "s07_tablet": 75.943,
+  "s07_final": 78.143,
+  "s08_menos": 80.84,
+  "s08_controle": 82.84,
+  "s08_produtividade": 84.84,
+  "s08_tempo": 86.84,
+  "s08_crescer": 88.14,
+  "s09_fade": 89.54,
+  "s09_lightLine": 90.18,
+  "s09_logo": 91.34,
+  "s09_slogan": 92.94,
+  "s09_black": 95.14
  },
  "narration": [
   {
@@ -205,38 +205,38 @@
   },
   {
    "id": "n11",
-   "start": 76.9,
-   "end": 78.1,
+   "start": 80.84,
+   "end": 82.04,
    "text": "Menos tarefas."
   },
   {
    "id": "n12",
-   "start": 78.9,
-   "end": 80.1,
+   "start": 82.84,
+   "end": 84.04,
    "text": "Mais controle."
   },
   {
    "id": "n13",
-   "start": 80.9,
-   "end": 82.4,
+   "start": 84.84,
+   "end": 86.34,
    "text": "Mais produtividade."
   },
   {
    "id": "n14",
-   "start": 82.9,
-   "end": 85.0,
+   "start": 86.84,
+   "end": 88.94,
    "text": "Mais tempo para crescer."
   },
   {
    "id": "n15",
-   "start": 86.773,
-   "end": 87.627,
+   "start": 90.713,
+   "end": 91.567,
    "text": "ArmeTec."
   },
   {
    "id": "n16",
-   "start": 88.16,
-   "end": 90.507,
+   "start": 92.1,
+   "end": 94.447,
    "text": "Tecnologia que devolve o seu tempo."
   }
  ],
@@ -820,229 +820,229 @@
    "gain": 0.3
   },
   {
-   "t": 69.618,
+   "t": 71.81,
    "type": "click",
    "gain": 0.5
   },
   {
-   "t": 69.751,
+   "t": 71.943,
    "type": "save",
    "gain": 0.45
   },
   {
-   "t": 70.383,
+   "t": 72.443,
    "type": "data",
    "gain": 0.35,
    "dur": 0.5
   },
   {
-   "t": 71.114,
+   "t": 74.143,
    "type": "phone-notify",
    "gain": 0.7
   },
   {
-   "t": 71.754,
+   "t": 75.943,
    "type": "data",
    "gain": 0.4,
    "dur": 0.8
   },
   {
-   "t": 72.604,
+   "t": 76.793,
    "type": "success",
    "gain": 0.4
   },
   {
-   "t": 73.709,
+   "t": 78.543,
    "type": "resolve",
    "gain": 0.4
   },
   {
-   "t": 76.9,
+   "t": 80.84,
    "type": "impact",
    "gain": 0.6
   },
   {
-   "t": 77.0,
+   "t": 80.94,
    "type": "collapse",
    "gain": 0.45,
    "dur": 1.1
   },
   {
-   "t": 78.9,
+   "t": 82.84,
    "type": "impact",
    "gain": 0.55
   },
   {
-   "t": 78.9,
+   "t": 82.84,
    "type": "ratchet",
    "gain": 0.5,
    "dur": 1.1
   },
   {
-   "t": 79.4,
+   "t": 83.34,
    "type": "success",
    "gain": 0.3
   },
   {
-   "t": 79.583,
+   "t": 83.523,
    "type": "success",
    "gain": 0.3
   },
   {
-   "t": 79.767,
+   "t": 83.707,
    "type": "success",
    "gain": 0.3
   },
   {
-   "t": 79.95,
+   "t": 83.89,
    "type": "success",
    "gain": 0.3
   },
   {
-   "t": 80.0,
+   "t": 83.94,
    "type": "lock",
    "gain": 0.6
   },
   {
-   "t": 80.5,
+   "t": 84.44,
    "type": "dive",
    "gain": 0.45
   },
   {
-   "t": 80.9,
+   "t": 84.84,
    "type": "impact",
    "gain": 0.55
   },
   {
-   "t": 81.467,
+   "t": 85.407,
    "type": "success",
    "gain": 0.28
   },
   {
-   "t": 81.55,
+   "t": 85.49,
    "type": "success",
    "gain": 0.28
   },
   {
-   "t": 81.633,
+   "t": 85.573,
    "type": "success",
    "gain": 0.28
   },
   {
-   "t": 81.717,
+   "t": 85.657,
    "type": "success",
    "gain": 0.28
   },
   {
-   "t": 81.8,
+   "t": 85.74,
    "type": "success",
    "gain": 0.28
   },
   {
-   "t": 81.883,
+   "t": 85.823,
    "type": "success",
    "gain": 0.28
   },
   {
-   "t": 81.967,
+   "t": 85.907,
    "type": "success",
    "gain": 0.28
   },
   {
-   "t": 83.1,
+   "t": 87.04,
    "type": "tick",
    "gain": 0.5
   },
   {
-   "t": 84.1,
+   "t": 88.04,
    "type": "tick",
    "gain": 0.5
   },
   {
-   "t": 84.2,
+   "t": 88.14,
    "type": "resolve",
    "gain": 0.7
   },
   {
-   "t": 84.2,
+   "t": 88.14,
    "type": "sub-hit",
    "gain": 0.5
   },
   {
-   "t": 85.033,
+   "t": 88.973,
    "type": "dive",
    "gain": 0.45
   },
   {
-   "t": 85.1,
+   "t": 89.04,
    "type": "tick",
    "gain": 0.5
   },
   {
-   "t": 85.6,
+   "t": 89.54,
    "type": "glint",
    "gain": 0.4
   },
   {
-   "t": 85.733,
+   "t": 89.673,
    "type": "ping",
    "gain": 0.22
   },
   {
-   "t": 85.833,
+   "t": 89.773,
    "type": "ping",
    "gain": 0.22
   },
   {
-   "t": 85.933,
+   "t": 89.873,
    "type": "ping",
    "gain": 0.22
   },
   {
-   "t": 86.0,
+   "t": 89.94,
    "type": "trace",
    "gain": 0.45,
    "dur": 0.767
   },
   {
-   "t": 86.167,
+   "t": 90.107,
    "type": "trace",
    "gain": 0.45,
    "dur": 0.767
   },
   {
-   "t": 86.333,
+   "t": 90.273,
    "type": "trace",
    "gain": 0.45,
    "dur": 0.767
   },
   {
-   "t": 86.667,
+   "t": 90.607,
    "type": "lock",
    "gain": 0.4
   },
   {
-   "t": 86.833,
+   "t": 90.773,
    "type": "lock",
    "gain": 0.4
   },
   {
-   "t": 87.0,
+   "t": 90.94,
    "type": "lock",
    "gain": 0.4
   },
   {
-   "t": 87.3,
+   "t": 91.24,
    "type": "logo",
    "gain": 0.9
   },
   {
-   "t": 87.5,
+   "t": 91.44,
    "type": "ping",
    "gain": 0.25
   },
   {
-   "t": 89.0,
+   "t": 92.94,
    "type": "glint",
    "gain": 0.25
   }
