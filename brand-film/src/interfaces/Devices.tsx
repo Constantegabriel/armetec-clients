@@ -15,7 +15,9 @@ const metal = (angle: number, tone: 'titanium' | 'silver' = 'titanium') => {
     : `linear-gradient(90deg, #3a3936 0%, #6f6c66 ${p - 18}%, #d8d4cc ${p}%, #6f6c66 ${p + 18}%, #34332f 100%)`;
 };
 
-type Pose = {x: number; y: number; z: number; rx?: number; ry?: number; rz?: number; scale?: number};
+type Pose = {x: number; y: number; z: number; rx?: number; ry?: number; rz?: number; scale?: number; /** 0 = unlit silhouette, 1 = fully lit (solid reveal, no transparency) */ lit?: number};
+
+const litStyle = (lit: number): React.CSSProperties | undefined => (lit < 0.999 ? {filter: `brightness(${Math.max(0, lit).toFixed(3)})`} : undefined);
 
 /** Generic slab: w x h face, depth d, corner radius r. */
 const Slab: React.FC<Pose & {w: number; h: number; d: number; r: number; screen: React.ReactNode; inset: number; opacity?: number; light?: number; island?: boolean; cameras?: boolean}> = ({
@@ -29,13 +31,14 @@ const Slab: React.FC<Pose & {w: number; h: number; d: number; r: number; screen:
   light = 0,
   island,
   cameras,
+  lit = 1,
   ...p
 }) => {
   const ry = p.ry ?? 0;
   return (
     <Group x={p.x} y={p.y} z={p.z} rx={p.rx} ry={ry} rz={p.rz} scale={p.scale}>
       {/* back */}
-      <Plane x={0} y={0} z={-d / 2} ry={180} w={w} h={h} opacity={opacity} sharp>
+      <Plane x={0} y={0} z={-d / 2} ry={180} w={w} h={h} opacity={opacity} sharp style={litStyle(lit)}>
         <div style={{width: '100%', height: '100%', borderRadius: r, background: 'linear-gradient(150deg,#5a5853,#3a3935 55%,#2b2a27)', position: 'relative'}}>
           {cameras ? (
             <div style={{position: 'absolute', right: w * 0.06, top: w * 0.06, width: w * 0.42, height: w * 0.42, borderRadius: w * 0.11, background: 'linear-gradient(150deg,#4a4945,#2a2926)', boxShadow: 'inset 0 0 0 2px rgba(255,255,255,0.12), 0 6px 14px rgba(0,0,0,0.5)'}}>
@@ -51,12 +54,12 @@ const Slab: React.FC<Pose & {w: number; h: number; d: number; r: number; screen:
         </div>
       </Plane>
       {/* sides (inset by the corner radius so rounded corners read cleanly) */}
-      <Plane x={w / 2} y={0} z={0} ry={90} w={d} h={h - r * 1.1} opacity={opacity} sharp>
+      <Plane x={w / 2} y={0} z={0} ry={90} w={d} h={h - r * 1.1} opacity={opacity} sharp style={litStyle(lit)}>
         <div style={{width: '100%', height: '100%', background: metal(ry + 90), borderRadius: d / 2, position: 'relative'}}>
           {island ? <div style={{position: 'absolute', left: '22%', right: '22%', top: '22%', height: '11%', borderRadius: 6, background: metal(ry + 70), boxShadow: '0 0 0 1px rgba(0,0,0,0.35)'}} /> : null}
         </div>
       </Plane>
-      <Plane x={-w / 2} y={0} z={0} ry={-90} w={d} h={h - r * 1.1} opacity={opacity} sharp>
+      <Plane x={-w / 2} y={0} z={0} ry={-90} w={d} h={h - r * 1.1} opacity={opacity} sharp style={litStyle(lit)}>
         <div style={{width: '100%', height: '100%', background: metal(ry - 90), borderRadius: d / 2, position: 'relative'}}>
           {island
             ? [
@@ -67,14 +70,14 @@ const Slab: React.FC<Pose & {w: number; h: number; d: number; r: number; screen:
             : null}
         </div>
       </Plane>
-      <Plane x={0} y={-h / 2} z={0} rx={90} w={w - r * 1.1} h={d} opacity={opacity} sharp>
+      <Plane x={0} y={-h / 2} z={0} rx={90} w={w - r * 1.1} h={d} opacity={opacity} sharp style={litStyle(lit)}>
         <div style={{width: '100%', height: '100%', background: metal(ry), borderRadius: d / 2}} />
       </Plane>
-      <Plane x={0} y={h / 2} z={0} rx={-90} w={w - r * 1.1} h={d} opacity={opacity} sharp>
+      <Plane x={0} y={h / 2} z={0} rx={-90} w={w - r * 1.1} h={d} opacity={opacity} sharp style={litStyle(lit)}>
         <div style={{width: '100%', height: '100%', background: metal(ry + 30), borderRadius: d / 2}} />
       </Plane>
       {/* front: frame ring + glass + live screen */}
-      <Plane x={0} y={0} z={d / 2} w={w} h={h} opacity={opacity} sharp>
+      <Plane x={0} y={0} z={d / 2} w={w} h={h} opacity={opacity} sharp style={litStyle(lit)}>
         <div
           style={{
             width: '100%',
@@ -120,9 +123,9 @@ export const Tablet: React.FC<Pose & {screen: React.ReactNode; opacity?: number;
 export const LAPTOP = {w: 1560, h: 1000, screenW: 1440, screenH: 900, deck: 980};
 
 /** Laptop: lid (live screen) + keyboard deck + front lip. Hinge at the lid's bottom edge. */
-export const Laptop: React.FC<Pose & {screen: React.ReactNode; opacity?: number}> = ({screen, opacity = 1, ...p}) => (
+export const Laptop: React.FC<Pose & {screen: React.ReactNode; opacity?: number}> = ({screen, opacity = 1, lit = 1, ...p}) => (
   <Group x={p.x} y={p.y} z={p.z} rx={p.rx} ry={p.ry} rz={p.rz} scale={p.scale}>
-    <Plane x={0} y={LAPTOP.h / 2 + 4} z={LAPTOP.deck / 2} rx={90} w={LAPTOP.w + 30} h={LAPTOP.deck} opacity={opacity} sharp>
+    <Plane x={0} y={LAPTOP.h / 2 + 4} z={LAPTOP.deck / 2} rx={90} w={LAPTOP.w + 30} h={LAPTOP.deck} opacity={opacity} sharp style={litStyle(lit)}>
       <div style={{width: '100%', height: '100%', borderRadius: '0 0 40px 40px', background: 'linear-gradient(180deg,#d3d5d9,#b9bcc1 60%,#a7aab0)', boxShadow: 'inset 0 0 0 2px rgba(255,255,255,0.35)', position: 'relative'}}>
         <div style={{position: 'absolute', left: 90, right: 90, top: 70, height: 470, display: 'grid', gridTemplateColumns: 'repeat(14, 1fr)', gap: 10}}>
           {Array.from({length: 14 * 6}, (_, i) => (
@@ -132,13 +135,13 @@ export const Laptop: React.FC<Pose & {screen: React.ReactNode; opacity?: number}
         <div style={{position: 'absolute', left: '50%', marginLeft: -300, width: 600, top: 590, height: 340, borderRadius: 26, background: 'linear-gradient(180deg,#c6c9ce,#b3b6bb)', boxShadow: 'inset 0 0 0 1.5px rgba(0,0,0,0.12)'}} />
       </div>
     </Plane>
-    <Plane x={0} y={LAPTOP.h / 2 + 16} z={LAPTOP.deck} w={LAPTOP.w + 30} h={24} opacity={opacity} sharp>
+    <Plane x={0} y={LAPTOP.h / 2 + 16} z={LAPTOP.deck} w={LAPTOP.w + 30} h={24} opacity={opacity} sharp style={litStyle(lit)}>
       <div style={{width: '100%', height: '100%', borderRadius: '0 0 18px 18px', background: 'linear-gradient(180deg,#e2e4e7,#8f9297)'}} />
     </Plane>
-    <Plane x={0} y={0} z={-8} ry={180} w={LAPTOP.w} h={LAPTOP.h} opacity={opacity} sharp>
+    <Plane x={0} y={0} z={-8} ry={180} w={LAPTOP.w} h={LAPTOP.h} opacity={opacity} sharp style={litStyle(lit)}>
       <div style={{width: '100%', height: '100%', borderRadius: 40, background: 'linear-gradient(150deg,#d9dbde,#a9acb1)'}} />
     </Plane>
-    <Plane x={0} y={0} z={0} w={LAPTOP.w} h={LAPTOP.h} opacity={opacity} sharp>
+    <Plane x={0} y={0} z={0} w={LAPTOP.w} h={LAPTOP.h} opacity={opacity} sharp style={litStyle(lit)}>
       <div style={{width: '100%', height: '100%', borderRadius: 40, background: '#060607', boxShadow: 'inset 0 0 0 3px #b9bcc1, inset 0 0 0 6px #0a0a0c, 0 80px 160px rgba(0,0,0,0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
         <div style={{width: LAPTOP.screenW, height: LAPTOP.screenH, borderRadius: 10, overflow: 'hidden', position: 'relative', background: '#000'}}>
           {screen}
@@ -170,23 +173,23 @@ export const MONITOR = {w: 1880, h: 1260, chin: 170, screenW: 1800, screenH: 101
  * All-in-one desktop (thin aluminium display with a chin, angled stand, foot).
  * Position = centre of the display panel; the foot rests MONITOR.stand + h/2 below.
  */
-export const Monitor: React.FC<Pose & {screen: React.ReactNode; opacity?: number}> = ({screen, opacity = 1, ...p}) => {
+export const Monitor: React.FC<Pose & {screen: React.ReactNode; opacity?: number}> = ({screen, opacity = 1, lit = 1, ...p}) => {
   const {w, h, chin, stand} = MONITOR;
   return (
     <Group x={p.x} y={p.y} z={p.z} rx={p.rx} ry={p.ry} rz={p.rz} scale={p.scale}>
       {/* stand: neck + foot */}
-      <Plane x={0} y={h / 2 + stand / 2 - 40} z={-70} rx={-12} w={420} h={stand + 80} opacity={opacity} sharp>
+      <Plane x={0} y={h / 2 + stand / 2 - 40} z={-70} rx={-12} w={420} h={stand + 80} opacity={opacity} sharp style={litStyle(lit)}>
         <div style={{width: '100%', height: '100%', background: 'linear-gradient(180deg,#b9bcc1,#e8e9eb 50%,#9da0a6)', borderRadius: 6}} />
       </Plane>
-      <Plane x={0} y={h / 2 + stand} z={40} rx={90} w={560} h={420} opacity={opacity} sharp>
+      <Plane x={0} y={h / 2 + stand} z={40} rx={90} w={560} h={420} opacity={opacity} sharp style={litStyle(lit)}>
         <div style={{width: '100%', height: '100%', background: 'radial-gradient(ellipse at 50% 40%, #eceef0, #b3b6bb)', borderRadius: 24}} />
       </Plane>
       {/* back */}
-      <Plane x={0} y={0} z={-14} ry={180} w={w} h={h} opacity={opacity} sharp>
+      <Plane x={0} y={0} z={-14} ry={180} w={w} h={h} opacity={opacity} sharp style={litStyle(lit)}>
         <div style={{width: '100%', height: '100%', borderRadius: 30, background: 'linear-gradient(150deg,#e3e5e8,#aeb1b6)'}} />
       </Plane>
       {/* front: black glass + display + aluminium chin */}
-      <Plane x={0} y={0} z={0} w={w} h={h} opacity={opacity} sharp>
+      <Plane x={0} y={0} z={0} w={w} h={h} opacity={opacity} sharp style={litStyle(lit)}>
         <div style={{width: '100%', height: '100%', borderRadius: 30, overflow: 'hidden', background: '#060607', boxShadow: '0 90px 180px rgba(0,0,0,0.65), inset 0 0 0 2px #1a1a1c', display: 'flex', flexDirection: 'column'}}>
           <div style={{flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
             <div style={{width: MONITOR.screenW, height: MONITOR.screenH, overflow: 'hidden', position: 'relative', background: '#000', borderRadius: 6}}>
