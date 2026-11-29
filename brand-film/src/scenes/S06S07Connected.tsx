@@ -4,10 +4,10 @@ import {camSmooth, type SmoothKey, type V3} from '../animations/camera';
 import {CssWorld, Plane} from '../components/CssWorld';
 import {COLORS, FONTS} from '../config/theme';
 import {DAY_EVENTS, DayFeed, DigitalClock, KpiCard, REPORT, ReportDoc} from '../interfaces/DailyReport';
-import {ContactShadow, Floor, Laptop, LAPTOP, Monitor, MONITOR, Phone, PHONE} from '../interfaces/Devices';
+import {ContactShadow, Floor, Phone, PHONE} from '../interfaces/Devices';
 import {ChatAppIcon, HOME_ICON, HomeScreen, LockScreen, SCREEN, WhatsAppChat} from '../interfaces/PhoneScreens';
-import {AppLaptop, AppPhone, type SyncState} from '../interfaces/SystemApps';
-import {DesktopDashboard} from '../interfaces/DesktopDashboard';
+import {AppPhone, type SyncState} from '../interfaces/SystemApps';
+import {DeviceShowcase} from '../interfaces/DeviceShowcase';
 import {Label} from '../interfaces/ui';
 import {Title, eyebrow, keyline} from '../typography/Title';
 import {EASE} from '../utils/easing';
@@ -53,13 +53,11 @@ const useStaging = (v: boolean) => {
   const PH: V3 = [0, 60, -1700];
   // studio set: everything rests on one floor (no floating devices)
   const FY = PH[1] + PHONE.h / 2;
-  const LP: V3 = v ? [PH[0] - 1700, FY - LAPTOP.h / 2 - 4, PH[2] - 350] : [PH[0] - 2500, FY - LAPTOP.h / 2 - 4, PH[2] - 400];
-  const TB: V3 = v ? [PH[0] - 650, FY - MONITOR.stand - MONITOR.h / 2, PH[2] - 1900] : [PH[0] - 1150, FY - MONITOR.stand - MONITOR.h / 2, PH[2] - 1700];
   const feed = v ? {x: 0, y: -330, w: 820, h: 640} : {x: -470, y: 0, w: 760, h: 640};
   const kpis = REPORT.lines.map((_, i) =>
     v ? {x: (i % 2 ? 1 : -1) * 215, y: 210 + Math.floor(i / 2) * 150} : {x: 300 + (i % 2) * 380, y: -230 + Math.floor(i / 2) * 160},
   );
-  return {PH, LP, TB, FY, feed, kpis};
+  return {PH, FY, feed, kpis};
 };
 
 const rotY = (deg: number, d: number): V3 => [Math.sin((deg * Math.PI) / 180) * d, 0, Math.cos((deg * Math.PI) / 180) * d];
@@ -135,27 +133,12 @@ export const S06S07Connected: React.FC<{from: number}> = ({from}) => {
   const f = useCurrentFrame() + from;
   const L = useLayout();
   const v = L.vertical;
-  const {PH, LP, TB, FY, feed, kpis} = useStaging(v);
+  const {PH, FY, feed, kpis} = useStaging(v);
   const d0 = v ? 1500 : 1900;
   const dPh = v ? 1750 : 2350; // phone medium shot
   const dMed = v ? 1380 : 2100; // reading distance for the chat (no tight close-up)
   const lift = v ? -300 : -30; // compose the phone below the titles
-  // close-ups always frame the WHOLE device (no cropped sides)
-  const lp18 = rotY(22, v ? 4400 : 3300);
-  const dIM = v ? 3600 : 3900;
-  const mid: V3 = [v ? PH[0] - 980 : PH[0] - 1250, FY - 700, PH[2] - 700];
-  const wide: V3 = add(mid, [0, v ? -560 : -400, v ? 6900 : 4800]);
-  // devices choreography (frames) — unhurried, one device per shot
-  const D_WIDE = DEVICES + 84;
-  const D_IM1 = DEVICES + 144;
-  const D_IM1_END = DEVICES + 252;
-  const D_LAP = DEVICES + 288;
-  const D_LAP_END = DEVICES + 402;
-  const D_PH = DEVICES + 438;
-  const D_PH_END = DEVICES + 516;
-  const D_IM2 = DEVICES + 552;
-  const D_IM2_END = DEVICES + 642;
-  const D_FINAL = DEVICES + 696;
+
   const keys: SmoothKey[] = [
     {f: from, pos: [140, -60, d0 + 500], target: [0, 0, 0], lens: 38, aperture: 0.7},
     {f: CLOCK - 12, pos: [-90, 30, d0], target: [0, 20, 0], lens: 38, aperture: 0.9},
@@ -172,21 +155,9 @@ export const S06S07Connected: React.FC<{from: number}> = ({from}) => {
     {f: APP + 40, pos: add(PH, [-90, lift, dPh - 220]), target: add(PH, [0, lift * 0.85, 0]), lens: 40, aperture: 1.3},
     // orbit: the place changes around the phone
     {f: ENV + 100, pos: add(PH, add(rotY(34, dPh), [0, lift - 40, 0])), target: add(PH, [0, lift * 0.85, 0]), lens: 42, aperture: 1.4},
-    // reveal the studio (devices appear only once the frame holds them entirely)
-    {f: D_WIDE, pos: wide, target: mid, lens: 36, aperture: 0.7, stop: true},
-    {f: D_WIDE + 24, pos: add(wide, [60, 0, -60]), target: mid, lens: 36, aperture: 0.7, stop: true},
-    // each device gets its own full-frame shot; the others are out of scene
-    {f: D_IM1, pos: add(TB, [160, -120, dIM]), target: add(TB, [0, 150, 0]), lens: 40, aperture: 0.6, stop: true},
-    {f: D_IM1_END, pos: add(TB, [60, -100, dIM - 260]), target: add(TB, [0, 150, 0]), lens: 40, aperture: 0.6, stop: true},
-    {f: D_LAP, pos: add(LP, add(lp18, [-120, -560, 0])), target: add(LP, [-80, 260, 320]), lens: 40, aperture: 0.6, stop: true},
-    {f: D_LAP_END, pos: add(LP, add(lp18, [-200, -550, -120])), target: add(LP, [-80, 260, 320]), lens: 40, aperture: 0.6, stop: true},
-    {f: D_PH, pos: add(PH, [120, -80, v ? 1600 : 1850]), target: add(PH, [0, -90, 0]), lens: 40, aperture: 1.2, stop: true},
-    {f: D_PH_END, pos: add(PH, [40, -80, v ? 1500 : 1130]), target: add(PH, [0, -90, 0]), lens: 40, aperture: 1.2, stop: true},
-    {f: D_IM2, pos: add(TB, [160, -120, dIM]), target: add(TB, [0, 150, 0]), lens: 40, aperture: 0.6, stop: true},
-    {f: D_IM2_END, pos: add(TB, [60, -100, dIM - 260]), target: add(TB, [0, 150, 0]), lens: 40, aperture: 0.6, stop: true},
-    // final composition: the integrated set, slow orbit
-    {f: D_FINAL, pos: add(wide, [-200, 0, 0]), target: mid, lens: 36, aperture: 0.7, stop: true},
-    {f: END + 20, pos: add(wide, [220, 30, -140]), target: mid, lens: 36, aperture: 0.7},
+    // frontal, same size as the showcase phone → invisible hand-off to the product showcase
+    {f: DEVICES - 2, pos: add(PH, [0, v ? -55 : -45, v ? 1636 : 2103]), target: add(PH, [0, v ? -55 : -45, 0]), lens: 40, aperture: 1, stop: true},
+    {f: DEVICES + 60, pos: add(PH, [0, v ? -55 : -45, v ? 1636 : 2103]), target: add(PH, [0, v ? -55 : -45, 0]), lens: 40, aperture: 1, stop: true},
   ];
   const cam = camSmooth(f, keys, 2);
 
@@ -261,43 +232,11 @@ export const S06S07Connected: React.FC<{from: number}> = ({from}) => {
   const phoneBob = Math.sin(f / 38) * 12 * floatK;
   const phoneRz = Math.sin(f / 57) * 1.4 * floatK;
   /* ------------------------------- device shots ------------------------------- */
-  const X = 10;
-  const T1 = DEVICES + 120;
-  const T2 = DEVICES + 270;
-  const T3 = DEVICES + 420;
-  const T4 = DEVICES + 530;
-  const T5 = DEVICES + 650;
-  const litWide = prog(f, DEVICES + 56, DEVICES + 100, EASE.inOut);
-  const drift = (a: V3, b: V3, target: V3, from: number, to: number, lens = 40, aperture = 0.6) =>
-    camSmooth(f, [
-      {f: from - X, pos: a, target, lens, aperture},
-      {f: to + X, pos: b, target, lens, aperture},
-    ]);
   type DeviceSet = {mon: boolean; lap: boolean; ph: boolean};
-  const dP = v ? 1600 : 2250;
-  const shots: Array<{from: number; to: number; cam: ReturnType<typeof camSmooth>; set: DeviceSet}> = [
-    {from: T1, to: T2, cam: drift(add(TB, [160, -120, dIM]), add(TB, [60, -100, dIM - 260]), add(TB, [0, 150, 0]), T1, T2), set: {mon: true, lap: false, ph: false}},
-    {from: T2, to: T3, cam: drift(add(LP, add(lp18, [-120, -560, 0])), add(LP, add(lp18, [-200, -550, -120])), add(LP, [-80, 260, 320]), T2, T3), set: {mon: false, lap: true, ph: false}},
-    {from: T3, to: T4, cam: drift(add(PH, [120, -80, dP]), add(PH, [40, -80, dP - 100]), add(PH, [0, -90, 0]), T3, T4, 40, 1.2), set: {mon: false, lap: false, ph: true}},
-    {from: T4, to: T5, cam: drift(add(TB, [160, -120, dIM]), add(TB, [60, -100, dIM - 260]), add(TB, [0, 150, 0]), T4, T5), set: {mon: true, lap: false, ph: false}},
-    {from: T5, to: END + 60, cam: drift(add(wide, [-200, 0, 0]), add(wide, [220, 30, -140]), mid, T5, END + 20, 36, 0.7), set: {mon: true, lap: true, ph: true}},
-  ];
   const devicesJSX = (set: DeviceSet, litMon: number, litLap: number) => (
     <>
       <Floor y={FY + 2} z={PH[2] - 900} w={9000} d={6000} opacity={phoneIn * 0.9} warm={envMix * (1 - studio)} />
       {set.ph ? <ContactShadow x={PH[0]} y={FY} z={PH[2]} w={620} d={160} opacity={phoneIn} /> : null}
-      {set.lap && f >= DEVICES + 50 ? (
-        <>
-          <ContactShadow x={LP[0]} y={FY} z={LP[2] + LAPTOP.deck / 2} w={2100} d={1500} opacity={0.8 * litLap} />
-          <Laptop x={LP[0]} y={LP[1]} z={LP[2]} ry={22} lit={litLap} screen={<AppLaptop s={sync} w={LAPTOP.screenW} h={LAPTOP.screenH} />} />
-        </>
-      ) : null}
-      {set.mon && f >= DEVICES + 50 ? (
-        <>
-          <ContactShadow x={TB[0]} y={FY} z={TB[2] + 40} w={900} d={620} opacity={litMon} />
-          <Monitor x={TB[0]} y={TB[1]} z={TB[2]} lit={litMon} screen={<DesktopDashboard s={sync} w={MONITOR.screenW} h={MONITOR.screenH} t={(f - T1 + 20) * 0.8} />} />
-        </>
-      ) : null}
       {set.ph && phoneIn > 0.01 ? <Phone x={PH[0]} y={PH[1] + (1 - phoneIn) * 200 + phoneBob} z={PH[2]} ry={phoneRy} rz={phoneRz} opacity={phoneIn} light={envMix} screen={phoneScreen} /> : null}
     </>
   );
@@ -309,7 +248,7 @@ export const S06S07Connected: React.FC<{from: number}> = ({from}) => {
       <AbsoluteFill style={{background: `radial-gradient(ellipse 100% 70% at 50% 110%, rgba(81,112,255,${0.18 * opsFade + 0.06}), transparent 70%)`}} />
       <Environment home={envMix} yaw={cam.yaw ?? 0} strength={envStrength} />
       <Studio k={studio} />
-      <CssWorld cam={cam} style={{opacity: 1 - prog(f, T1 - X, T1 + X, EASE.inOut)}}>
+      <CssWorld cam={cam} style={{opacity: 1 - prog(f, DEVICES - 4, DEVICES + 8, EASE.inOut)}}>
         {/* ---- the day being recorded ---- */}
         {opsFade > 0.01 ? (
           <>
@@ -366,19 +305,15 @@ export const S06S07Connected: React.FC<{from: number}> = ({from}) => {
           </Plane>
         ) : null}
 
-        {f < T1 + X ? devicesJSX({mon: true, lap: true, ph: true}, litWide, litWide) : null}
+        {f < DEVICES + 10 ? devicesJSX({mon: false, lap: false, ph: true}, 1, 1) : null}
       </CssWorld>
 
-      {/* ---- device shots: each device whole and solid; frame dissolves between shots ---- */}
-      {shots.map((sh, k) => {
-        const w = prog(f, sh.from - X, sh.from + X, EASE.inOut) * (k === shots.length - 1 ? 1 : 1 - prog(f, sh.to - X, sh.to + X, EASE.inOut));
-        if (w <= 0.001) return null;
-        return (
-          <CssWorld key={k} cam={sh.cam} style={{opacity: w}}>
-            {devicesJSX(sh.set, 1, 1)}
-          </CssWorld>
-        );
-      })}
+      {/* ---- product showcase: one object transforms phone → notebook → desktop → ecosystem ---- */}
+      {f >= DEVICES - 4 ? (
+        <AbsoluteFill style={{opacity: prog(f, DEVICES - 4, DEVICES + 8, EASE.inOut)}}>
+          <DeviceShowcase t={f - DEVICES} s={sync} notify={null} />
+        </AbsoluteFill>
+      ) : null}
 
       {/* ---- strategic type (each with a local light falloff for contrast) ---- */}
       <Title f={f} at={S6 + 40} out={CLOCK - 20} anchor="top" lines={[eyebrow('RELATÓRIOS', v ? 40 : 36), keyline('AUTOMÁTICOS.', v ? 112 : 104)]} />
@@ -388,7 +323,7 @@ export const S06S07Connected: React.FC<{from: number}> = ({from}) => {
       <Title f={f} at={ENV + 20} out={DEVICES - 10} anchor="top" lines={[eyebrow('DE ONDE', v ? 40 : 36), keyline('ESTIVER.', v ? 120 : 110)]} />
       <Title f={f} at={FINAL + 10} out={END - 26} anchor="top" lines={[eyebrow('COM A PRATICIDADE DE UM APLICATIVO', v ? 28 : 30), keyline('TUDO CONECTADO.', v ? 100 : 96)]} />
       {/* small legend: what is being synchronised (factual, inside safe area) */}
-      <SyncLegend f={f} pool={wordPool(SALE - 20, FINAL - 20)} />
+      <SyncLegend f={f} pool={wordPool(SALE - 20, DEVICES + 540)} />
     </AbsoluteFill>
   );
 };
@@ -403,10 +338,11 @@ const SyncLegend: React.FC<{f: number; pool: number}> = ({f, pool}) => {
     {t: 'Financeiro atualizado no computador', at: TABLET_T},
   ];
   return (
-    <AbsoluteFill style={{justifyContent: 'flex-start', alignItems: 'center', pointerEvents: 'none'}}>
+    <AbsoluteFill style={{justifyContent: 'flex-start', alignItems: L.vertical ? 'center' : 'flex-start', pointerEvents: 'none'}}>
       <div
         style={{
-          marginTop: L.height - L.safe.bottom - 230 * L.u,
+          marginLeft: L.vertical ? 0 : L.safe.left,
+          marginTop: L.height - L.safe.bottom - (L.vertical ? 150 : 210) * L.u,
           opacity: pool,
           padding: `${16 * L.u}px ${24 * L.u}px`,
           borderRadius: 20 * L.u,

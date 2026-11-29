@@ -167,7 +167,7 @@ def s_light():
 def s_tick(soft=False):
     t = T(0.14)
     c = fft_filter(noise(len(t)) * env_exp(t, 1100), lo=1800, hi=9500)
-    body = sine(3100, t) * env_exp(t, 240) * 0.45 + sine(1550, t) * env_exp(t, 170) * 0.3
+    body = sine(1800, t) * env_exp(t, 240) * 0.35 + sine(900, t) * env_exp(t, 170) * 0.35
     s = c * 0.8 + body
     return norm(s, 0.45 if soft else 0.8)
 
@@ -344,9 +344,9 @@ def s_message():
 def s_phone_notify():
     # iPhone-style alert (original): crisp glassy marimba, two bright notes, very short
     out = np.zeros((int(0.9 * SR), 2))
-    for i, f0 in enumerate([1318.5, 1975.5]):
+    for i, f0 in enumerate([659.25, 987.77]):
         t = T(0.6)
-        note = (sine(f0, t) * env_exp(t, 9) + sine(f0 * 3.0, t) * env_exp(t, 30) * 0.25 + sine(f0 * 4.2, t) * env_exp(t, 45) * 0.12) * np.clip(t / 0.002, 0, 1)
+        note = (sine(f0, t) * env_exp(t, 9) + sine(f0 * 2.0, t) * env_exp(t, 30) * 0.12) * np.clip(t / 0.002, 0, 1)
         mix_into(out, stereo(note * (0.9 - i * 0.1)), i * 0.12)
     out += convolve(out, reverb_ir(0.8, 5, 10000)) * 0.15
     return norm(out, 0.8)
@@ -388,8 +388,8 @@ def s_resolve():
     # warm, clean bloom: soft sub + three glass partials (no noise swell)
     t = T(2.6)
     sub = sine(55, t) * env_ar(t, 0.12, 2.6) * 0.55
-    body = sum(sine(f, t) * env_exp(t, 1.6 + i * 0.5) for i, f in enumerate([523.25, 783.99, 1046.5])) * 0.12 * np.clip(t / 0.05, 0, 1)
-    shimmer = sum(sine(f, t) * env_exp(t, 2.4 + i * 0.4) for i, f in enumerate([1568, 2093])) * 0.05 * np.clip(t / 0.08, 0, 1)
+    body = sum(sine(f, t) * env_exp(t, 1.6 + i * 0.5) for i, f in enumerate([130.8, 196.0, 261.6])) * 0.14 * np.clip(t / 0.05, 0, 1)
+    shimmer = 0 * t
     out = stereo(sub + body + shimmer, 0, 1)
     out += convolve(out, reverb_ir(2.2, 3, 7000)) * 0.25
     return norm(out, 0.7)
@@ -515,8 +515,8 @@ def s_logo():
     t = T(5.0)
     f = 36 + 48 * np.exp(-t * 14)
     sub = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 1.1)
-    glass = sum(sine(fr, t) * env_exp(t, 0.9 + i * 0.2) * (0.8 - i * 0.12) for i, fr in enumerate([1760, 2637, 3520])) * np.minimum(1, t / 0.01)
-    out = stereo(sub * 0.9 + glass * 0.12)
+    glass = sum(sine(fr, t) * env_exp(t, 1.2 + i * 0.3) * (0.8 - i * 0.2) for i, fr in enumerate([220, 330, 440])) * np.minimum(1, t / 0.02)
+    out = stereo(sub * 0.9 + glass * 0.18)
     out += convolve(out, reverb_ir(4.0, 2.6, 8000)) * 0.4
     return norm(out, 0.9)
 
@@ -694,7 +694,7 @@ if __name__ == '__main__':
         mix_into(dry, render_cue(c) * c['gain'], c['t'])
     # shared space: a short, dark room so every sound lives in one place
     wet = convolve(dry, reverb_ir(1.6, 3.6, 6000)) * 0.1
-    out = fft_filter(dry + wet, lo=28)
+    out = fft_filter(dry + wet, lo=28, hi=6000, order=2)
     out = np.tanh(out * 1.15) / np.tanh(1.15)
     t = np.arange(N) / SR
     out *= np.clip((DUR - t) / 0.4, 0, 1)[:, None]
