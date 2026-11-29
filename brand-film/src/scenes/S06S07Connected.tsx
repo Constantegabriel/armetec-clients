@@ -39,6 +39,12 @@ const TAP = beat('s07_tap');
 const APP = beat('s07_open');
 const ENV = beat('s07_env');
 const DEVICES = beat('s07_devices');
+/** On-screen match between the settled 3D phone and the showcase phone at t=0
+ *  (centre of the showcase phone, offset to the 3D phone, scale ratio). */
+const HANDOFF = {
+  v: {cx: 540, cy: 917, dx: 0, dy: 104, k: 1.172},
+  h: {cx: 960, cy: 546, dx: 0, dy: 105, k: 1.12},
+};
 const SALE = beat('s07_sale');
 const STOCK = beat('s07_stock');
 const NOTE = beat('s07_notify');
@@ -154,10 +160,10 @@ export const S06S07Connected: React.FC<{from: number}> = ({from}) => {
     {f: HOME + 10, pos: add(PH, [0, lift, dPh - 120]), target: add(PH, [0, lift * 0.85, 0]), lens: 40, aperture: 1.3},
     {f: APP + 40, pos: add(PH, [-90, lift, dPh - 220]), target: add(PH, [0, lift * 0.85, 0]), lens: 40, aperture: 1.3},
     // orbit: the place changes around the phone
-    {f: ENV + 100, pos: add(PH, add(rotY(34, dPh), [0, lift - 40, 0])), target: add(PH, [0, lift * 0.85, 0]), lens: 42, aperture: 1.4},
+    {f: ENV + 60, pos: add(PH, add(rotY(26, dPh), [0, lift - 40, 0])), target: add(PH, [0, lift * 0.85, 0]), lens: 42, aperture: 1.4},
     // frontal, same size as the showcase phone → invisible hand-off to the product showcase
-    {f: DEVICES - 2, pos: add(PH, [0, v ? -55 : -45, v ? 1636 : 2103]), target: add(PH, [0, v ? -55 : -45, 0]), lens: 40, aperture: 1, stop: true},
-    {f: DEVICES + 60, pos: add(PH, [0, v ? -55 : -45, v ? 1636 : 2103]), target: add(PH, [0, v ? -55 : -45, 0]), lens: 40, aperture: 1, stop: true},
+    {f: DEVICES - 34, pos: add(PH, [0, v ? -55 : -150, v ? 1636 : 2400]), target: add(PH, [0, v ? -55 : -150, 0]), lens: 40, aperture: 1, stop: true},
+    {f: DEVICES + 60, pos: add(PH, [0, v ? -55 : -150, v ? 1636 : 2400]), target: add(PH, [0, v ? -55 : -150, 0]), lens: 40, aperture: 1, stop: true},
   ];
   const cam = camSmooth(f, keys, 2);
 
@@ -227,8 +233,10 @@ export const S06S07Connected: React.FC<{from: number}> = ({from}) => {
   const envStrength = prog(f, SEND + 20, NOTIFY, EASE.inOut) * (1 - prog(f, DEVICES - 30, DEVICES + 40, EASE.inOut));
   const studio = prog(f, DEVICES - 40, DEVICES + 40, EASE.inOut);
   // the phone is never static: a slow float, side to side
-  const floatK = f < DEVICES ? 1 : 0.4;
-  const phoneRy = -6 + Math.sin(f / 46) * 8 * floatK;
+  // …and settles perfectly frontal and still before the showcase takes over
+  const settle = prog(f, DEVICES - 70, DEVICES - 14, EASE.inOut);
+  const floatK = 1 - settle;
+  const phoneRy = (-6 + Math.sin(f / 46) * 8) * floatK;
   const phoneBob = Math.sin(f / 38) * 12 * floatK;
   const phoneRz = Math.sin(f / 57) * 1.4 * floatK;
   /* ------------------------------- device shots ------------------------------- */
@@ -240,6 +248,15 @@ export const S06S07Connected: React.FC<{from: number}> = ({from}) => {
       {set.ph && phoneIn > 0.01 ? <Phone x={PH[0]} y={PH[1] + (1 - phoneIn) * 200 + phoneBob} z={PH[2]} ry={phoneRy} rz={phoneRz} opacity={phoneIn} light={envMix} screen={phoneScreen} /> : null}
     </>
   );
+
+  // the showcase phone starts exactly where the 3D phone stands, then glides
+  // back and centres (one continuous pull-out, no cut)
+  const HO = v ? HANDOFF.v : HANDOFF.h;
+  const glide = EASE.inOut(prog(f, DEVICES + 2, DEVICES + 48, EASE.linear));
+  const handoff: React.CSSProperties = {
+    transformOrigin: `${HO.cx}px ${HO.cy}px`,
+    transform: `translate(${lerp(HO.dx, 0, glide)}px, ${lerp(HO.dy, 0, glide)}px) scale(${lerp(HO.k, 1, glide)})`,
+  };
 
   const wordPool = (a: number, b: number) => prog(f, a - 20, a + 10) * (1 - prog(f, b, b + 30));
 
@@ -310,7 +327,7 @@ export const S06S07Connected: React.FC<{from: number}> = ({from}) => {
 
       {/* ---- product showcase: one object transforms phone → notebook → desktop → ecosystem ---- */}
       {f >= DEVICES - 4 ? (
-        <AbsoluteFill style={{opacity: prog(f, DEVICES - 4, DEVICES + 8, EASE.inOut)}}>
+        <AbsoluteFill style={{opacity: prog(f, DEVICES - 4, DEVICES + 6, EASE.inOut), ...handoff}}>
           <DeviceShowcase t={f - DEVICES} s={sync} notify={null} />
         </AbsoluteFill>
       ) : null}
@@ -321,7 +338,7 @@ export const S06S07Connected: React.FC<{from: number}> = ({from}) => {
       <Title f={f} at={NOTIFY + 4} out={OPEN - 16} anchor="top" lines={[eyebrow('DIRETO NO SEU', v ? 40 : 36), keyline('WHATSAPP.', v ? 112 : 104)]} />
       <Title f={f} at={S7 + 40} out={TAP - 10} anchor="top" lines={[keyline('SUA EMPRESA.', v ? 96 : 88), {...keyline('SEU CONTROLE.', v ? 96 : 88), color: COLORS.accentSoft, delay: 22}]} />
       <Title f={f} at={ENV + 20} out={DEVICES - 10} anchor="top" lines={[eyebrow('DE ONDE', v ? 40 : 36), keyline('ESTIVER.', v ? 120 : 110)]} />
-      <Title f={f} at={FINAL + 10} out={END - 26} anchor="top" lines={[eyebrow('COM A PRATICIDADE DE UM APLICATIVO', v ? 28 : 30), keyline('TUDO CONECTADO.', v ? 100 : 96)]} />
+      <Title f={f} at={FINAL - 150} out={END - 26} anchor="top" lines={[eyebrow('COM A PRATICIDADE DE UM APLICATIVO', v ? 28 : 30), {...keyline('TUDO CONECTADO.', v ? 100 : 96), delay: 160}]} />
       {/* small legend: what is being synchronised (factual, inside safe area) */}
       <SyncLegend f={f} pool={wordPool(SALE - 20, DEVICES + 540)} />
     </AbsoluteFill>
