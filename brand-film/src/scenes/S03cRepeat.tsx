@@ -166,7 +166,7 @@ export const S03cRepeat: React.FC<{from: number}> = ({from}) => {
   const c1 = CYCLES[k + 1];
   const u = clamp((f - c0) / (c1 - c0));
   const p = phase(f < C ? 0 : u, DATA[k]);
-  const d = v ? 1800 : 1350;
+  const d = v ? 1800 : 2350;
   // a different set-up per repetition — cut on the identical form (match cut)
   const setups: SmoothKey[][] = [
     [

@@ -1,0 +1,175 @@
+{
+ "_comment": "Trechos da narração original (public/audio/narracao-completa.mp3, em segundos) e o momento do vídeo em que cada um começa. Gerado a partir da detecção de silêncios; scripts/place-narration.py monta public/audio/narration.wav só alongando silêncios (nenhuma palavra é cortada).",
+ "source": "audio/narracao-completa.mp3",
+ "pad": 0.06,
+ "segments": [
+  {
+   "id": "n01",
+   "src": [
+    0.0,
+    2.32
+   ],
+   "at": 1.2
+  },
+  {
+   "id": "n02",
+   "src": [
+    3.75,
+    7.97
+   ],
+   "at": 6.5
+  },
+  {
+   "id": "n03",
+   "src": [
+    8.92,
+    10.21
+   ],
+   "at": 12.4
+  },
+  {
+   "id": "n04",
+   "src": [
+    10.91,
+    12.25
+   ],
+   "at": 16.4
+  },
+  {
+   "id": "n05",
+   "src": [
+    12.84,
+    14.26
+   ],
+   "at": 21.2
+  },
+  {
+   "id": "n06",
+   "src": [
+    14.85,
+    17.7
+   ],
+   "at": 25.7
+  },
+  {
+   "id": "n07a",
+   "src": [
+    18.39,
+    20.41
+   ],
+   "at": 29.9
+  },
+  {
+   "id": "n07b",
+   "src": [
+    20.86,
+    23.75
+   ],
+   "at": "after:0.45"
+  },
+  {
+   "id": "n08a",
+   "src": [
+    24.37,
+    27.27
+   ],
+   "at": 37.0
+  },
+  {
+   "id": "n08b",
+   "src": [
+    27.48,
+    29.03
+   ],
+   "at": "after:0.32"
+  },
+  {
+   "id": "n08c",
+   "src": [
+    29.41,
+    30.97
+   ],
+   "at": 42.5
+  },
+  {
+   "id": "n08d",
+   "src": [
+    31.34,
+    33.02
+   ],
+   "at": 45.5
+  },
+  {
+   "id": "n09",
+   "src": [
+    33.58,
+    42.52
+   ],
+   "at": 49.1
+  },
+  {
+   "id": "n10a",
+   "src": [
+    42.98,
+    46.88
+   ],
+   "at": 61.2
+  },
+  {
+   "id": "n10b",
+   "src": [
+    47.3,
+    54.31
+   ],
+   "at": 66.2
+  },
+  {
+   "id": "n11",
+   "src": [
+    54.74,
+    55.78
+   ],
+   "at": 80.8
+  },
+  {
+   "id": "n12",
+   "src": [
+    56.15,
+    57.12
+   ],
+   "at": 82.8
+  },
+  {
+   "id": "n13",
+   "src": [
+    57.51,
+    59.0
+   ],
+   "at": 84.8
+  },
+  {
+   "id": "n14",
+   "src": [
+    59.36,
+    60.93
+   ],
+   "at": 86.8
+  },
+  {
+   "id": "n15",
+   "src": [
+    61.5,
+    62.27
+   ],
+   "at": 91.3
+  },
+  {
+   "id": "n16",
+   "src": [
+    62.81,
+    65.23
+   ],
+   "at": "after:0.5"
+  }
+ ]
+}

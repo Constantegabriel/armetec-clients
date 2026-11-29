@@ -136,13 +136,13 @@ export const S06S07Connected: React.FC<{from: number}> = ({from}) => {
   const L = useLayout();
   const v = L.vertical;
   const {PH, LP, TB, FY, feed, kpis} = useStaging(v);
-  const d0 = v ? 1500 : 1350;
-  const dPh = v ? 1750 : 1250; // phone medium shot
-  const dMed = v ? 1380 : 1000; // reading distance for the chat (no tight close-up)
-  const lift = v ? -300 : -120; // compose the phone below the titles
+  const d0 = v ? 1500 : 1900;
+  const dPh = v ? 1750 : 2350; // phone medium shot
+  const dMed = v ? 1380 : 2100; // reading distance for the chat (no tight close-up)
+  const lift = v ? -300 : -30; // compose the phone below the titles
   // close-ups always frame the WHOLE device (no cropped sides)
-  const lp18 = rotY(22, v ? 4000 : 2400);
-  const dIM = v ? 3600 : 2500;
+  const lp18 = rotY(22, v ? 4400 : 3300);
+  const dIM = v ? 3600 : 3900;
   const mid: V3 = [v ? PH[0] - 980 : PH[0] - 1250, FY - 700, PH[2] - 700];
   const wide: V3 = add(mid, [0, v ? -560 : -400, v ? 6900 : 4800]);
   // devices choreography (frames) — unhurried, one device per shot
@@ -180,7 +180,7 @@ export const S06S07Connected: React.FC<{from: number}> = ({from}) => {
     {f: D_IM1_END, pos: add(TB, [60, -100, dIM - 260]), target: add(TB, [0, 150, 0]), lens: 40, aperture: 0.6, stop: true},
     {f: D_LAP, pos: add(LP, add(lp18, [-120, -560, 0])), target: add(LP, [-80, 260, 320]), lens: 40, aperture: 0.6, stop: true},
     {f: D_LAP_END, pos: add(LP, add(lp18, [-200, -550, -120])), target: add(LP, [-80, 260, 320]), lens: 40, aperture: 0.6, stop: true},
-    {f: D_PH, pos: add(PH, [120, -80, v ? 1600 : 1200]), target: add(PH, [0, -90, 0]), lens: 40, aperture: 1.2, stop: true},
+    {f: D_PH, pos: add(PH, [120, -80, v ? 1600 : 1850]), target: add(PH, [0, -90, 0]), lens: 40, aperture: 1.2, stop: true},
     {f: D_PH_END, pos: add(PH, [40, -80, v ? 1500 : 1130]), target: add(PH, [0, -90, 0]), lens: 40, aperture: 1.2, stop: true},
     {f: D_IM2, pos: add(TB, [160, -120, dIM]), target: add(TB, [0, 150, 0]), lens: 40, aperture: 0.6, stop: true},
     {f: D_IM2_END, pos: add(TB, [60, -100, dIM - 260]), target: add(TB, [0, 150, 0]), lens: 40, aperture: 0.6, stop: true},
@@ -274,7 +274,7 @@ export const S06S07Connected: React.FC<{from: number}> = ({from}) => {
       {f: to + X, pos: b, target, lens, aperture},
     ]);
   type DeviceSet = {mon: boolean; lap: boolean; ph: boolean};
-  const dP = v ? 1600 : 1200;
+  const dP = v ? 1600 : 2250;
   const shots: Array<{from: number; to: number; cam: ReturnType<typeof camSmooth>; set: DeviceSet}> = [
     {from: T1, to: T2, cam: drift(add(TB, [160, -120, dIM]), add(TB, [60, -100, dIM - 260]), add(TB, [0, 150, 0]), T1, T2), set: {mon: true, lap: false, ph: false}},
     {from: T2, to: T3, cam: drift(add(LP, add(lp18, [-120, -560, 0])), add(LP, add(lp18, [-200, -550, -120])), add(LP, [-80, 260, 320]), T2, T3), set: {mon: false, lap: true, ph: false}},
