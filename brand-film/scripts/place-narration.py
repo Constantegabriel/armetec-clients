@@ -48,13 +48,11 @@ with wave.open(os.path.join(ROOT, 'public/audio/narration.wav'), 'wb') as w:
     w.setframerate(SR)
     w.writeframes((np.clip(out, -1, 1) * 32767).astype('<i2').tobytes())
 
-# sync timeline narration windows (merge split phrases back into script lines)
-merge = {'n07': ['n07a', 'n07b']}
-for n in tl['narration']:
-    ids = merge.get(n['id'], [n['id']])
-    if all(i in placed for i in ids):
-        n['start'] = placed[ids[0]][0]
-        n['end'] = placed[ids[-1]][1]
+# the timeline's narration list mirrors the placed blocks (script + timing)
+tl['narration'] = [
+    {'id': seg['id'], 'start': placed[seg['id']][0], 'end': placed[seg['id']][1], 'text': seg.get('text', '')}
+    for seg in cfg['segments']
+]
 json.dump(tl, open(TLP, 'w'), ensure_ascii=False, indent=1)
 for k, v in placed.items():
     print(k, v)

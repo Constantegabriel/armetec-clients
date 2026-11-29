@@ -120,124 +120,82 @@
  },
  "narration": [
   {
-   "id": "n01",
-   "start": 1.2,
-   "end": 3.52,
-   "text": "Quanto vale uma hora do seu tempo?"
+   "id": "b1",
+   "start": 0.8,
+   "end": 5.62,
+   "text": "Quanto vale uma hora do seu tempo? Pense bem, porque o relógio da sua empresa não para."
   },
   {
-   "id": "n02",
-   "start": 6.5,
-   "end": 10.72,
-   "text": "Agora imagine quantas horas sua empresa perde todos os meses."
+   "id": "b2",
+   "start": 6.2,
+   "end": 11.99,
+   "text": "Agora imagine quantas horas a sua equipe perde, todos os meses, em tarefas que não fazem a empresa crescer."
   },
   {
-   "id": "n03",
-   "start": 12.4,
-   "end": 13.69,
-   "text": "Preenchendo planilhas."
+   "id": "b3a",
+   "start": 12.6,
+   "end": 13.99,
+   "text": "Preenchendo planilhas à mão."
   },
   {
-   "id": "n04",
-   "start": 16.4,
-   "end": 17.74,
-   "text": "Procurando informações."
+   "id": "b3b",
+   "start": 15.0,
+   "end": 18.67,
+   "text": "Procurando um orçamento perdido entre pastas, conversas e arquivos."
   },
   {
-   "id": "n05",
-   "start": 21.2,
-   "end": 22.62,
-   "text": "Repetindo tarefas."
+   "id": "b3c",
+   "start": 20.4,
+   "end": 23.4,
+   "text": "Repetindo o mesmo cadastro, de novo e de novo."
   },
   {
-   "id": "n06",
-   "start": 25.7,
-   "end": 28.55,
-   "text": "Organizando processos que poderiam ser automáticos."
+   "id": "b3d",
+   "start": 24.4,
+   "end": 27.27,
+   "text": "Organizando processos que já poderiam ser automáticos."
   },
   {
-   "id": "n07",
-   "start": 29.9,
-   "end": 35.26,
+   "id": "b4",
+   "start": 29.8,
+   "end": 34.44,
    "text": "Enquanto você administra problemas, poderia estar administrando o crescimento da sua empresa."
   },
   {
-   "id": "n08a",
-   "start": 37.0,
-   "end": 39.9,
-   "text": "A ArmeTec desenvolve sistemas personalizados"
+   "id": "b5",
+   "start": 35.4,
+   "end": 47.11,
+   "text": "É aqui que entra a ArmeTec. Nós desenvolvemos sistemas personalizados para o seu negócio, que simplificam processos, centralizam todas as informações em um só lugar e automatizam as rotinas do dia a dia."
   },
   {
-   "id": "n08b",
-   "start": 40.22,
-   "end": 41.77,
-   "text": "que simplificam processos,"
+   "id": "b6",
+   "start": 48.0,
+   "end": 60.39,
+   "text": "E tem mais: todos os dias, às oito da noite, você recebe no seu WhatsApp um relatório automático com o faturamento, as vendas, os novos clientes e o resumo completo do dia. Sem precisar pedir nada a ninguém."
   },
   {
-   "id": "n08c",
-   "start": 42.5,
-   "end": 44.06,
-   "text": "centralizam informações"
+   "id": "b7",
+   "start": 60.9,
+   "end": 79.91,
+   "text": "Você não precisa estar dentro da empresa para estar no controle dela. O sistema funciona como um aplicativo, no celular, no notebook ou no computador, de onde você estiver. Uma venda registrada no notebook atualiza o estoque, chega como notificação no seu celular e já aparece no painel financeiro. Tudo conectado, em tempo real."
   },
   {
-   "id": "n08d",
-   "start": 45.5,
-   "end": 47.18,
-   "text": "e automatizam rotinas."
+   "id": "b8a",
+   "start": 80.7,
+   "end": 84.14,
+   "text": "Menos tarefas. Mais controle. Mais produtividade."
   },
   {
-   "id": "n09",
-   "start": 49.1,
-   "end": 58.04,
-   "text": "Receba diariamente, direto no seu WhatsApp, relatórios automáticos com os resultados, indicadores e um resumo completo do dia da sua empresa."
+   "id": "b8b",
+   "start": 86.3,
+   "end": 88.94,
+   "text": "E, principalmente, mais tempo para crescer."
   },
   {
-   "id": "n10a",
-   "start": 61.2,
-   "end": 65.1,
-   "text": "E você não precisa estar dentro da sua empresa para estar no controle dela."
-  },
-  {
-   "id": "n10b",
-   "start": 66.2,
-   "end": 73.21,
-   "text": "Acesse seu sistema pelo celular, notebook ou computador, de onde estiver, com a praticidade de um aplicativo."
-  },
-  {
-   "id": "n11",
-   "start": 80.8,
-   "end": 81.84,
-   "text": "Menos tarefas."
-  },
-  {
-   "id": "n12",
-   "start": 82.8,
-   "end": 83.77,
-   "text": "Mais controle."
-  },
-  {
-   "id": "n13",
-   "start": 84.8,
-   "end": 86.29,
-   "text": "Mais produtividade."
-  },
-  {
-   "id": "n14",
-   "start": 86.8,
-   "end": 88.37,
-   "text": "Mais tempo para crescer."
-  },
-  {
-   "id": "n15",
-   "start": 91.3,
-   "end": 92.07,
-   "text": "ArmeTec."
-  },
-  {
-   "id": "n16",
-   "start": 92.57,
-   "end": 94.99,
-   "text": "Tecnologia que devolve o seu tempo."
+   "id": "b9",
+   "start": 91.0,
+   "end": 94.07,
+   "text": "ArmeTec. Tecnologia que devolve o seu tempo."
   }
  ],
  "sfx": [

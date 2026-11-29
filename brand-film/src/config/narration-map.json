@@ -1,175 +1,20 @@
 {
- "_comment": "Trechos da narração original (public/audio/narracao-completa.mp3, em segundos) e o momento do vídeo em que cada um começa. Gerado a partir da detecção de silêncios; scripts/place-narration.py monta public/audio/narration.wav só alongando silêncios (nenhuma palavra é cortada).",
- "source": "audio/narracao-completa.mp3",
+ "_comment": "Narração contínua (public/audio/narracao-continua.mp3). Cada bloco do roteiro é um trecho intacto da gravação (pausas naturais preservadas) posicionado no início da sua cena; nenhuma palavra é cortada.",
+ "source": "audio/narracao-continua.mp3",
  "pad": 0.06,
  "segments": [
-  {
-   "id": "n01",
-   "src": [
-    0.0,
-    2.32
-   ],
-   "at": 1.2
-  },
-  {
-   "id": "n02",
-   "src": [
-    3.75,
-    7.97
-   ],
-   "at": 6.5
-  },
-  {
-   "id": "n03",
-   "src": [
-    8.92,
-    10.21
-   ],
-   "at": 12.4
-  },
-  {
-   "id": "n04",
-   "src": [
-    10.91,
-    12.25
-   ],
-   "at": 16.4
-  },
-  {
-   "id": "n05",
-   "src": [
-    12.84,
-    14.26
-   ],
-   "at": 21.2
-  },
-  {
-   "id": "n06",
-   "src": [
-    14.85,
-    17.7
-   ],
-   "at": 25.7
-  },
-  {
-   "id": "n07a",
-   "src": [
-    18.39,
-    20.41
-   ],
-   "at": 29.9
-  },
-  {
-   "id": "n07b",
-   "src": [
-    20.86,
-    23.75
-   ],
-   "at": "after:0.45"
-  },
-  {
-   "id": "n08a",
-   "src": [
-    24.37,
-    27.27
-   ],
-   "at": 37.0
-  },
-  {
-   "id": "n08b",
-   "src": [
-    27.48,
-    29.03
-   ],
-   "at": "after:0.32"
-  },
-  {
-   "id": "n08c",
-   "src": [
-    29.41,
-    30.97
-   ],
-   "at": 42.5
-  },
-  {
-   "id": "n08d",
-   "src": [
-    31.34,
-    33.02
-   ],
-   "at": 45.5
-  },
-  {
-   "id": "n09",
-   "src": [
-    33.58,
-    42.52
-   ],
-   "at": 49.1
-  },
-  {
-   "id": "n10a",
-   "src": [
-    42.98,
-    46.88
-   ],
-   "at": 61.2
-  },
-  {
-   "id": "n10b",
-   "src": [
-    47.3,
-    54.31
-   ],
-   "at": 66.2
-  },
-  {
-   "id": "n11",
-   "src": [
-    54.74,
-    55.78
-   ],
-   "at": 80.8
-  },
-  {
-   "id": "n12",
-   "src": [
-    56.15,
-    57.12
-   ],
-   "at": 82.8
-  },
-  {
-   "id": "n13",
-   "src": [
-    57.51,
-    59.0
-   ],
-   "at": 84.8
-  },
-  {
-   "id": "n14",
-   "src": [
-    59.36,
-    60.93
-   ],
-   "at": 86.8
-  },
-  {
-   "id": "n15",
-   "src": [
-    61.5,
-    62.27
-   ],
-   "at": 91.3
-  },
-  {
-   "id": "n16",
-   "src": [
-    62.81,
-    65.23
-   ],
-   "at": "after:0.5"
-  }
+  {"id": "b1", "src": [0.0, 4.82], "at": 0.8, "text": "Quanto vale uma hora do seu tempo? Pense bem, porque o relógio da sua empresa não para."},
+  {"id": "b2", "src": [5.28, 11.07], "at": 6.2, "text": "Agora imagine quantas horas a sua equipe perde, todos os meses, em tarefas que não fazem a empresa crescer."},
+  {"id": "b3a", "src": [11.47, 12.86], "at": 12.6, "text": "Preenchendo planilhas à mão."},
+  {"id": "b3b", "src": [13.19, 16.86], "at": 15.0, "text": "Procurando um orçamento perdido entre pastas, conversas e arquivos."},
+  {"id": "b3c", "src": [17.22, 20.22], "at": 20.4, "text": "Repetindo o mesmo cadastro, de novo e de novo."},
+  {"id": "b3d", "src": [20.55, 23.42], "at": 24.4, "text": "Organizando processos que já poderiam ser automáticos."},
+  {"id": "b4", "src": [23.79, 28.43], "at": 29.8, "text": "Enquanto você administra problemas, poderia estar administrando o crescimento da sua empresa."},
+  {"id": "b5", "src": [28.79, 40.50], "at": 35.4, "text": "É aqui que entra a ArmeTec. Nós desenvolvemos sistemas personalizados para o seu negócio, que simplificam processos, centralizam todas as informações em um só lugar e automatizam as rotinas do dia a dia."},
+  {"id": "b6", "src": [40.80, 53.19], "at": 48.0, "text": "E tem mais: todos os dias, às oito da noite, você recebe no seu WhatsApp um relatório automático com o faturamento, as vendas, os novos clientes e o resumo completo do dia. Sem precisar pedir nada a ninguém."},
+  {"id": "b7", "src": [53.53, 72.54], "at": 60.9, "text": "Você não precisa estar dentro da empresa para estar no controle dela. O sistema funciona como um aplicativo, no celular, no notebook ou no computador, de onde você estiver. Uma venda registrada no notebook atualiza o estoque, chega como notificação no seu celular e já aparece no painel financeiro. Tudo conectado, em tempo real."},
+  {"id": "b8a", "src": [72.89, 76.33], "at": 80.7, "text": "Menos tarefas. Mais controle. Mais produtividade."},
+  {"id": "b8b", "src": [76.59, 79.23], "at": 86.3, "text": "E, principalmente, mais tempo para crescer."},
+  {"id": "b9", "src": [79.61, 82.68], "at": 91.0, "text": "ArmeTec. Tecnologia que devolve o seu tempo."}
  ]
 }
