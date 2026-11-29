@@ -336,7 +336,7 @@ export const S06S07Connected: React.FC<{from: number}> = ({from}) => {
       <Title f={f} at={S6 + 40} out={CLOCK - 20} anchor="top" lines={[eyebrow('RELATÓRIOS', v ? 40 : 36), keyline('AUTOMÁTICOS.', v ? 112 : 104)]} />
       <Title f={f} at={CLOCK + 30} out={REPORT_T - 6} anchor="bottom" offset={v ? -40 : 0} scrim={1.3} lines={[keyline('TODOS OS DIAS.', v ? 86 : 80)]} />
       <Title f={f} at={NOTIFY + 4} out={OPEN - 16} anchor="top" lines={[eyebrow('DIRETO NO SEU', v ? 40 : 36), keyline('WHATSAPP.', v ? 112 : 104)]} />
-      <Title f={f} at={S7 + 40} out={TAP - 10} anchor="top" lines={[keyline('SUA EMPRESA.', v ? 96 : 88), {...keyline('SEU CONTROLE.', v ? 96 : 88), color: COLORS.accentSoft, delay: 22}]} />
+      <Title f={f} at={S7 + 40} out={TAP + 16} anchor="top" lines={[keyline('SUA EMPRESA.', v ? 96 : 88), {...keyline('SEU CONTROLE.', v ? 96 : 88), color: COLORS.accentSoft, delay: 22}]} />
       <Title f={f} at={ENV + 20} out={DEVICES - 10} anchor="top" lines={[eyebrow('DE ONDE', v ? 40 : 36), keyline('ESTIVER.', v ? 120 : 110)]} />
       <Title f={f} at={FINAL - 150} out={END - 26} anchor="top" lines={[eyebrow('COM A PRATICIDADE DE UM APLICATIVO', v ? 28 : 30), {...keyline('TUDO CONECTADO.', v ? 100 : 96), delay: 160}]} />
       {/* small legend: what is being synchronised (factual, inside safe area) */}
