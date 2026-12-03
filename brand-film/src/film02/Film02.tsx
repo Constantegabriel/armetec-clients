@@ -11,6 +11,7 @@ import {A_Store} from './scenes/A_Store';
 import {B_Night, B_Tunnel} from './scenes/B_Night';
 import {C_Decide} from './scenes/C_Decide';
 import {D_Presente} from './scenes/D_Presente';
+import {E_Catalog} from './scenes/E_Catalog';
 
 /**
  * ARMETEC — CINEMATIC BRAND FILM 02 · "Sua vitrine digital nunca fecha".
@@ -26,6 +27,7 @@ export const BLOCKS2: Block[] = [
   {name: '04 Enquanto você descansa', from: s2(20.8), to: s2(25.6), C: B_Tunnel},
   {name: '05-07 Comparar / Informar / Decidir', from: s2(25.6), to: s2(38.9), C: C_Decide},
   {name: '08-09 Presente / Sites', from: s2(38.6), to: s2(53.9), C: D_Presente, enter: {type: 'dissolve', frames: 24}},
+  {name: '10-14 Imagens / Categorias / Especificações / Informações / Tudo', from: s2(53.6), to: s2(72.7), C: E_Catalog, enter: {type: 'dissolve', frames: 18}},
 ];
 
 export const Film02: React.FC = () => (

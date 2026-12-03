@@ -202,3 +202,8 @@ mm = np.asarray(m, dtype=np.float64) / 255
 hexi = np.where((mm > 0)[..., None], ter * (0.75 + 0.3 * mm[..., None]), hex2('#d6cfc3') * (0.95 + 0.05 * fbm(W, W, 107, base=40, octaves=2)[..., None]))
 save(light(hexi), 'hexagono-terracota.jpg')
 print('tiles')
+
+# high-resolution plate for the macro shot (scene 10): same pattern, 2× pixels
+macro = light(P['calacatta-oro'](2800, 2800))
+save(macro, 'calacatta-oro-macro.jpg')
+print('macro')
