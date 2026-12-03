@@ -126,7 +126,7 @@ export const G_Journey: React.FC<{from: number}> = ({from}) => {
   return (
     <AbsoluteFill style={{background: '#08090b'}}>
       <AbsoluteFill style={{background: 'radial-gradient(ellipse 80% 55% at 50% 58%, rgba(201,166,107,0.08), transparent 70%)'}} />
-      <Screen2D dy={dy} clock={f < WAO ? '23:28' : '23:31'}>
+      <Screen2D dy={dy} clock={f < WAO ? '23:18' : '23:31'}>
         {/* catalogue */}
         <div style={{position: 'absolute', inset: 0, transform: `translateX(${(1 - backToCat) * -60}px)`, opacity: backToCat}}>
           <CatalogView mode="mobile" W={386} H={864} topInset={SCR.TOP} from={catState.from} to={catState.to} k={catState.k} selected={f < SEL2 ? 'taj-mahal' : undefined} selectK={pickK} press={pickK} quote={quote} />

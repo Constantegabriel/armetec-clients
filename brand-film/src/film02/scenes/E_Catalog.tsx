@@ -234,7 +234,7 @@ export const E_Catalog: React.FC<{from: number}> = ({from}) => {
         </AbsoluteFill>
       ) : null}
       {/* the screen */}
-      {screenK > 0 && f < END ? (
+      {screenK > 0 && f < END + 30 ? (
         <div
           style={{
             position: 'absolute',

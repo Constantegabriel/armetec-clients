@@ -2,62 +2,760 @@
  "fps": 60,
  "durationSeconds": 115.0,
  "scenes": [
-  {"id": "s01-abrir", "start": 0.0, "end": 6.6},
-  {"id": "s02-fechar", "start": 6.6, "end": 12.6},
-  {"id": "s03-procurando", "start": 12.6, "end": 20.6},
-  {"id": "s04-descansa", "start": 20.6, "end": 25.6},
-  {"id": "s05-comparando", "start": 25.6, "end": 29.4},
-  {"id": "s06-informacoes", "start": 29.4, "end": 34.0},
-  {"id": "s07-decidindo", "start": 34.0, "end": 38.6},
-  {"id": "s08-presente", "start": 38.6, "end": 44.4},
-  {"id": "s09-sites", "start": 44.4, "end": 53.6},
-  {"id": "s10-imagens", "start": 53.6, "end": 57.0},
-  {"id": "s11-categorias", "start": 57.0, "end": 60.6},
-  {"id": "s12-especificacoes", "start": 60.6, "end": 64.2},
-  {"id": "s13-informacoes", "start": 64.2, "end": 67.8},
-  {"id": "s14-unico-lugar", "start": 67.8, "end": 72.4},
-  {"id": "s15-fotos", "start": 72.4, "end": 79.6},
-  {"id": "s16-perguntas", "start": 79.6, "end": 85.6},
-  {"id": "s17-preparado", "start": 85.6, "end": 94.4},
-  {"id": "s18-dispositivos", "start": 94.4, "end": 99.4},
-  {"id": "s19-24h", "start": 99.4, "end": 104.0},
-  {"id": "s20-7dias", "start": 104.0, "end": 108.0},
-  {"id": "s21-assinatura", "start": 108.0, "end": 115.0}
+  {
+   "id": "s01-abrir",
+   "start": 0.0,
+   "end": 6.6
+  },
+  {
+   "id": "s02-fechar",
+   "start": 6.6,
+   "end": 12.6
+  },
+  {
+   "id": "s03-procurando",
+   "start": 12.6,
+   "end": 20.6
+  },
+  {
+   "id": "s04-descansa",
+   "start": 20.6,
+   "end": 25.6
+  },
+  {
+   "id": "s05-comparando",
+   "start": 25.6,
+   "end": 29.4
+  },
+  {
+   "id": "s06-informacoes",
+   "start": 29.4,
+   "end": 34.0
+  },
+  {
+   "id": "s07-decidindo",
+   "start": 34.0,
+   "end": 38.6
+  },
+  {
+   "id": "s08-presente",
+   "start": 38.6,
+   "end": 44.4
+  },
+  {
+   "id": "s09-sites",
+   "start": 44.4,
+   "end": 53.6
+  },
+  {
+   "id": "s10-imagens",
+   "start": 53.6,
+   "end": 57.0
+  },
+  {
+   "id": "s11-categorias",
+   "start": 57.0,
+   "end": 60.6
+  },
+  {
+   "id": "s12-especificacoes",
+   "start": 60.6,
+   "end": 64.2
+  },
+  {
+   "id": "s13-informacoes",
+   "start": 64.2,
+   "end": 67.8
+  },
+  {
+   "id": "s14-unico-lugar",
+   "start": 67.8,
+   "end": 72.4
+  },
+  {
+   "id": "s15-fotos",
+   "start": 72.4,
+   "end": 79.6
+  },
+  {
+   "id": "s16-perguntas",
+   "start": 79.6,
+   "end": 85.6
+  },
+  {
+   "id": "s17-preparado",
+   "start": 85.6,
+   "end": 94.4
+  },
+  {
+   "id": "s18-dispositivos",
+   "start": 94.4,
+   "end": 99.4
+  },
+  {
+   "id": "s19-24h",
+   "start": 99.4,
+   "end": 104.0
+  },
+  {
+   "id": "s20-7dias",
+   "start": 104.0,
+   "end": 108.0
+  },
+  {
+   "id": "s21-assinatura",
+   "start": 108.0,
+   "end": 115.0
+  }
  ],
  "beats": {
-  "a_reveal": 0.6, "a_eight": 3.9, "a_pull": 4.4, "a_lights": 5.0, "a_open": 5.6, "a_lapse": 6.8, "a_six": 10.6, "a_lightsOff": 10.8, "a_closed": 11.2, "a_dark": 11.6,
-  "b_glow": 12.9, "b_phone": 13.4, "b_type": 14.5, "b_results": 15.8, "b_more": 16.3, "b_title": 18.3, "b_through": 20.5, "b_t1": 21.0, "b_t2": 22.4, "b_t3": 23.8,
-  "c_compare": 25.6, "c_zoom": 26.7, "c_swap": 27.8, "c_page": 29.4, "c_scatter": 31.3, "c_decide": 34.0, "c_toPro": 35.4, "c_trust": 36.2,
-  "d_slow": 38.6, "d_search": 39.1, "d_presente": 40.5, "d_build": 42.2, "d_site": 44.4, "d_scroll": 45.8, "d_segments": 49.9,
-  "e_imagens": 53.6, "e_categorias": 57.0, "e_catSelect": 58.1, "e_filter": 59.2, "e_specs": 60.6, "e_info": 64.2, "e_tudo": 67.8, "e_built": 70.3,
-  "f_chat": 72.4, "f_photos": 73.3, "f_group": 76.2, "f_link": 77.4, "f_tap": 78.4, "f_questions": 79.6, "f_transform": 82.2,
-  "g_open": 85.6, "g_cat": 86.3, "g_filter": 87.0, "g_select": 87.7, "g_specs": 88.6, "g_add": 89.5, "g_quote": 91.3, "g_wa": 91.7, "g_send": 93.2,
-  "h_pull": 94.4, "h_laptop": 95.1, "h_tablet": 95.8, "h_resp": 96.6, "h_final": 98.0,
-  "i_store": 99.4, "i_24": 99.8, "i_lapse": 100.5, "i_cal": 103.8, "i_days": 104.3, "i_title7": 104.9,
-  "j_fade": 108.0, "j_logo": 109.6, "j_slogan": 111.3, "j_black": 114.2
+  "a_reveal": 0.6,
+  "a_eight": 3.9,
+  "a_pull": 4.4,
+  "a_lights": 5.0,
+  "a_open": 5.6,
+  "a_lapse": 6.8,
+  "a_six": 10.6,
+  "a_lightsOff": 10.8,
+  "a_closed": 11.2,
+  "a_dark": 11.6,
+  "b_glow": 12.9,
+  "b_phone": 13.4,
+  "b_type": 14.5,
+  "b_results": 15.8,
+  "b_more": 16.3,
+  "b_title": 18.3,
+  "b_through": 20.5,
+  "b_t1": 21.0,
+  "b_t2": 22.4,
+  "b_t3": 23.8,
+  "c_compare": 25.6,
+  "c_zoom": 26.7,
+  "c_swap": 27.8,
+  "c_page": 29.4,
+  "c_scatter": 31.3,
+  "c_decide": 34.0,
+  "c_toPro": 35.4,
+  "c_trust": 36.2,
+  "d_slow": 38.6,
+  "d_search": 39.1,
+  "d_presente": 40.5,
+  "d_build": 42.2,
+  "d_site": 44.4,
+  "d_scroll": 45.8,
+  "d_segments": 49.9,
+  "e_imagens": 53.6,
+  "e_categorias": 57.0,
+  "e_catSelect": 58.1,
+  "e_filter": 59.2,
+  "e_specs": 60.6,
+  "e_info": 64.2,
+  "e_tudo": 67.8,
+  "e_built": 70.3,
+  "f_chat": 72.4,
+  "f_photos": 73.3,
+  "f_group": 76.2,
+  "f_link": 77.4,
+  "f_tap": 78.4,
+  "f_questions": 79.6,
+  "f_transform": 82.2,
+  "g_open": 85.6,
+  "g_cat": 86.3,
+  "g_filter": 87.0,
+  "g_select": 87.7,
+  "g_specs": 88.6,
+  "g_add": 89.5,
+  "g_quote": 91.3,
+  "g_wa": 91.7,
+  "g_send": 93.2,
+  "h_pull": 94.4,
+  "h_laptop": 95.1,
+  "h_tablet": 95.8,
+  "h_resp": 96.6,
+  "h_final": 98.0,
+  "i_store": 99.4,
+  "i_24": 99.8,
+  "i_lapse": 100.5,
+  "i_cal": 103.8,
+  "i_days": 104.3,
+  "i_title7": 104.9,
+  "j_fade": 108.0,
+  "j_logo": 109.6,
+  "j_slogan": 111.3,
+  "j_black": 114.2
  },
  "narration": [
-  {"id": "n01", "start": 1.6, "end": 3.8, "text": "Sua empresa tem horário para abrir."},
-  {"id": "n02", "start": 9.6, "end": 11.0, "text": "E horário para fechar."},
-  {"id": "n03", "start": 13.4, "end": 16.2, "text": "Mas seus clientes não têm horário para procurar."},
-  {"id": "n04", "start": 20.8, "end": 24.6, "text": "Enquanto você descansa, alguém pode estar pesquisando seus produtos."},
-  {"id": "n05", "start": 25.8, "end": 27.0, "text": "Comparando opções."},
-  {"id": "n06", "start": 29.6, "end": 30.9, "text": "Buscando informações."},
-  {"id": "n07", "start": 34.2, "end": 35.6, "text": "Decidindo onde comprar."},
-  {"id": "n08", "start": 38.9, "end": 41.9, "text": "E sua empresa precisa estar presente nesse momento."},
-  {"id": "n09", "start": 44.6, "end": 51.8, "text": "A ArmeTec desenvolve sites profissionais e catálogos digitais personalizados para apresentar sua empresa e valorizar seus produtos."},
-  {"id": "n10", "start": 53.8, "end": 54.6, "text": "Imagens."},
-  {"id": "n11", "start": 57.2, "end": 58.0, "text": "Categorias."},
-  {"id": "n12", "start": 60.8, "end": 61.8, "text": "Especificações."},
-  {"id": "n13", "start": 64.4, "end": 65.3, "text": "Informações."},
-  {"id": "n14", "start": 68.0, "end": 70.2, "text": "Tudo organizado em um único lugar."},
-  {"id": "n15", "start": 72.6, "end": 75.6, "text": "Sem precisar enviar dezenas de fotos pelo WhatsApp."},
-  {"id": "n16", "start": 79.8, "end": 82.8, "text": "Sem precisar responder sempre às mesmas perguntas."},
-  {"id": "n17", "start": 85.8, "end": 91.8, "text": "Seu cliente encontra o que procura, conhece seus produtos e chega até você mais preparado para comprar."},
-  {"id": "n18", "start": 94.6, "end": 96.8, "text": "Pelo celular, notebook ou tablet."},
-  {"id": "n19", "start": 99.6, "end": 101.0, "text": "24 horas por dia."},
-  {"id": "n20", "start": 104.2, "end": 105.6, "text": "7 dias por semana."},
-  {"id": "n21", "start": 109.4, "end": 112.4, "text": "ArmeTec. Sua vitrine digital nunca fecha."}
+  {
+   "id": "n01",
+   "start": 1.6,
+   "end": 3.8,
+   "text": "Sua empresa tem horário para abrir."
+  },
+  {
+   "id": "n02",
+   "start": 9.6,
+   "end": 11.0,
+   "text": "E horário para fechar."
+  },
+  {
+   "id": "n03",
+   "start": 13.4,
+   "end": 16.2,
+   "text": "Mas seus clientes não têm horário para procurar."
+  },
+  {
+   "id": "n04",
+   "start": 20.8,
+   "end": 24.6,
+   "text": "Enquanto você descansa, alguém pode estar pesquisando seus produtos."
+  },
+  {
+   "id": "n05",
+   "start": 25.8,
+   "end": 27.0,
+   "text": "Comparando opções."
+  },
+  {
+   "id": "n06",
+   "start": 29.6,
+   "end": 30.9,
+   "text": "Buscando informações."
+  },
+  {
+   "id": "n07",
+   "start": 34.2,
+   "end": 35.6,
+   "text": "Decidindo onde comprar."
+  },
+  {
+   "id": "n08",
+   "start": 38.9,
+   "end": 41.9,
+   "text": "E sua empresa precisa estar presente nesse momento."
+  },
+  {
+   "id": "n09",
+   "start": 44.6,
+   "end": 51.8,
+   "text": "A ArmeTec desenvolve sites profissionais e catálogos digitais personalizados para apresentar sua empresa e valorizar seus produtos."
+  },
+  {
+   "id": "n10",
+   "start": 53.8,
+   "end": 54.6,
+   "text": "Imagens."
+  },
+  {
+   "id": "n11",
+   "start": 57.2,
+   "end": 58.0,
+   "text": "Categorias."
+  },
+  {
+   "id": "n12",
+   "start": 60.8,
+   "end": 61.8,
+   "text": "Especificações."
+  },
+  {
+   "id": "n13",
+   "start": 64.4,
+   "end": 65.3,
+   "text": "Informações."
+  },
+  {
+   "id": "n14",
+   "start": 68.0,
+   "end": 70.2,
+   "text": "Tudo organizado em um único lugar."
+  },
+  {
+   "id": "n15",
+   "start": 72.6,
+   "end": 75.6,
+   "text": "Sem precisar enviar dezenas de fotos pelo WhatsApp."
+  },
+  {
+   "id": "n16",
+   "start": 79.8,
+   "end": 82.8,
+   "text": "Sem precisar responder sempre às mesmas perguntas."
+  },
+  {
+   "id": "n17",
+   "start": 85.8,
+   "end": 91.8,
+   "text": "Seu cliente encontra o que procura, conhece seus produtos e chega até você mais preparado para comprar."
+  },
+  {
+   "id": "n18",
+   "start": 94.6,
+   "end": 96.8,
+   "text": "Pelo celular, notebook ou tablet."
+  },
+  {
+   "id": "n19",
+   "start": 99.6,
+   "end": 101.0,
+   "text": "24 horas por dia."
+  },
+  {
+   "id": "n20",
+   "start": 104.2,
+   "end": 105.6,
+   "text": "7 dias por semana."
+  },
+  {
+   "id": "n21",
+   "start": 109.4,
+   "end": 112.4,
+   "text": "ArmeTec. Sua vitrine digital nunca fecha."
+  }
  ],
- "sfx": []
+ "sfx": [
+  {
+   "t": 0.9,
+   "type": "tick-soft",
+   "gain": 0.4
+  },
+  {
+   "t": 1.9,
+   "type": "tick-soft",
+   "gain": 0.4
+  },
+  {
+   "t": 2.9,
+   "type": "tick-soft",
+   "gain": 0.4
+  },
+  {
+   "t": 3.9,
+   "type": "tick",
+   "gain": 0.6
+  },
+  {
+   "t": 3.9,
+   "type": "sub-hit",
+   "gain": 0.28
+  },
+  {
+   "t": 5.0,
+   "type": "light",
+   "gain": 0.35
+  },
+  {
+   "t": 5.7,
+   "type": "click",
+   "gain": 0.4
+  },
+  {
+   "t": 6.8,
+   "type": "clock-whirr",
+   "gain": 0.22,
+   "dur": 3.8
+  },
+  {
+   "t": 10.8,
+   "type": "click",
+   "gain": 0.35
+  },
+  {
+   "t": 11.3,
+   "type": "click",
+   "gain": 0.35
+  },
+  {
+   "t": 12.9,
+   "type": "light",
+   "gain": 0.25
+  },
+  {
+   "t": 14.2,
+   "type": "tap",
+   "gain": 0.3
+  },
+  {
+   "t": 14.5,
+   "type": "typing",
+   "gain": 0.4,
+   "dur": 1.127
+  },
+  {
+   "t": 18.3,
+   "type": "sub-hit",
+   "gain": 0.3
+  },
+  {
+   "t": 22.4,
+   "type": "tick-soft",
+   "gain": 0.35
+  },
+  {
+   "t": 23.8,
+   "type": "tick-soft",
+   "gain": 0.35
+  },
+  {
+   "t": 27.8,
+   "type": "tap",
+   "gain": 0.3
+  },
+  {
+   "t": 29.4,
+   "type": "tap",
+   "gain": 0.3
+  },
+  {
+   "t": 33.1,
+   "type": "resolve",
+   "gain": 0.28
+  },
+  {
+   "t": 36.2,
+   "type": "tick-soft",
+   "gain": 0.18
+  },
+  {
+   "t": 36.35,
+   "type": "tick-soft",
+   "gain": 0.18
+  },
+  {
+   "t": 36.5,
+   "type": "tick-soft",
+   "gain": 0.18
+  },
+  {
+   "t": 36.65,
+   "type": "tick-soft",
+   "gain": 0.18
+  },
+  {
+   "t": 36.8,
+   "type": "tick-soft",
+   "gain": 0.18
+  },
+  {
+   "t": 39.1,
+   "type": "typing",
+   "gain": 0.35,
+   "dur": 0.667
+  },
+  {
+   "t": 40.5,
+   "type": "impact-soft",
+   "gain": 0.45
+  },
+  {
+   "t": 40.5,
+   "type": "sub-hit",
+   "gain": 0.32
+  },
+  {
+   "t": 42.45,
+   "type": "place",
+   "gain": 0.3
+  },
+  {
+   "t": 44.4,
+   "type": "tap",
+   "gain": 0.25
+  },
+  {
+   "t": 54.1,
+   "type": "tap",
+   "gain": 0.28
+  },
+  {
+   "t": 57.0,
+   "type": "place",
+   "gain": 0.28
+  },
+  {
+   "t": 58.1,
+   "type": "tap",
+   "gain": 0.32
+  },
+  {
+   "t": 59.1,
+   "type": "tap",
+   "gain": 0.3
+  },
+  {
+   "t": 59.6,
+   "type": "click",
+   "gain": 0.22
+  },
+  {
+   "t": 59.8,
+   "type": "click",
+   "gain": 0.22
+  },
+  {
+   "t": 60.0,
+   "type": "click",
+   "gain": 0.22
+  },
+  {
+   "t": 61.0,
+   "type": "tap",
+   "gain": 0.3
+  },
+  {
+   "t": 64.2,
+   "type": "tap",
+   "gain": 0.25
+  },
+  {
+   "t": 68.3,
+   "type": "place",
+   "gain": 0.2
+  },
+  {
+   "t": 68.533,
+   "type": "place",
+   "gain": 0.2
+  },
+  {
+   "t": 68.767,
+   "type": "place",
+   "gain": 0.2
+  },
+  {
+   "t": 69.0,
+   "type": "place",
+   "gain": 0.2
+  },
+  {
+   "t": 69.233,
+   "type": "place",
+   "gain": 0.2
+  },
+  {
+   "t": 69.467,
+   "type": "place",
+   "gain": 0.2
+  },
+  {
+   "t": 69.7,
+   "type": "place",
+   "gain": 0.2
+  },
+  {
+   "t": 70.3,
+   "type": "sub-hit",
+   "gain": 0.26
+  },
+  {
+   "t": 72.667,
+   "type": "send",
+   "gain": 0.28
+  },
+  {
+   "t": 73.3,
+   "type": "message",
+   "gain": 0.22
+  },
+  {
+   "t": 76.2,
+   "type": "resolve",
+   "gain": 0.26
+  },
+  {
+   "t": 77.467,
+   "type": "message",
+   "gain": 0.22
+  },
+  {
+   "t": 78.4,
+   "type": "tap",
+   "gain": 0.32
+  },
+  {
+   "t": 79.667,
+   "type": "tick-soft",
+   "gain": 0.14
+  },
+  {
+   "t": 79.933,
+   "type": "tick-soft",
+   "gain": 0.14
+  },
+  {
+   "t": 80.2,
+   "type": "tick-soft",
+   "gain": 0.14
+  },
+  {
+   "t": 80.467,
+   "type": "tick-soft",
+   "gain": 0.14
+  },
+  {
+   "t": 80.733,
+   "type": "tick-soft",
+   "gain": 0.14
+  },
+  {
+   "t": 81.0,
+   "type": "tick-soft",
+   "gain": 0.14
+  },
+  {
+   "t": 82.467,
+   "type": "place",
+   "gain": 0.16
+  },
+  {
+   "t": 82.617,
+   "type": "place",
+   "gain": 0.16
+  },
+  {
+   "t": 82.767,
+   "type": "place",
+   "gain": 0.16
+  },
+  {
+   "t": 82.917,
+   "type": "place",
+   "gain": 0.16
+  },
+  {
+   "t": 83.067,
+   "type": "place",
+   "gain": 0.16
+  },
+  {
+   "t": 83.217,
+   "type": "place",
+   "gain": 0.16
+  },
+  {
+   "t": 86.133,
+   "type": "tap",
+   "gain": 0.26
+  },
+  {
+   "t": 86.867,
+   "type": "tap",
+   "gain": 0.26
+  },
+  {
+   "t": 87.5,
+   "type": "tap",
+   "gain": 0.26
+  },
+  {
+   "t": 89.433,
+   "type": "tap",
+   "gain": 0.26
+  },
+  {
+   "t": 89.567,
+   "type": "tap",
+   "gain": 0.26
+  },
+  {
+   "t": 90.633,
+   "type": "tap",
+   "gain": 0.26
+  },
+  {
+   "t": 90.967,
+   "type": "tap",
+   "gain": 0.26
+  },
+  {
+   "t": 91.033,
+   "type": "tap",
+   "gain": 0.26
+  },
+  {
+   "t": 91.533,
+   "type": "tap",
+   "gain": 0.26
+  },
+  {
+   "t": 93.2,
+   "type": "send",
+   "gain": 0.34
+  },
+  {
+   "t": 95.1,
+   "type": "place",
+   "gain": 0.28
+  },
+  {
+   "t": 95.8,
+   "type": "place",
+   "gain": 0.28
+  },
+  {
+   "t": 99.8,
+   "type": "impact-soft",
+   "gain": 0.42
+  },
+  {
+   "t": 100.5,
+   "type": "clock-whirr",
+   "gain": 0.2,
+   "dur": 2.9
+  },
+  {
+   "t": 103.45,
+   "type": "click",
+   "gain": 0.35
+  },
+  {
+   "t": 104.3,
+   "type": "tick-soft",
+   "gain": 0.2
+  },
+  {
+   "t": 104.41,
+   "type": "tick-soft",
+   "gain": 0.2
+  },
+  {
+   "t": 104.519,
+   "type": "tick-soft",
+   "gain": 0.2
+  },
+  {
+   "t": 104.629,
+   "type": "tick-soft",
+   "gain": 0.2
+  },
+  {
+   "t": 104.738,
+   "type": "tick-soft",
+   "gain": 0.2
+  },
+  {
+   "t": 104.848,
+   "type": "tick-soft",
+   "gain": 0.2
+  },
+  {
+   "t": 104.9,
+   "type": "sub-hit",
+   "gain": 0.28
+  },
+  {
+   "t": 104.957,
+   "type": "tick-soft",
+   "gain": 0.2
+  },
+  {
+   "t": 107.5,
+   "type": "tick",
+   "gain": 0.45
+  },
+  {
+   "t": 109.7,
+   "type": "logo",
+   "gain": 0.75
+  }
+ ]
 }

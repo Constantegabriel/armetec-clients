@@ -11,7 +11,8 @@
     "stills": "node scripts/render-stills.mjs",
     "still": "remotion still",
     "render:vertical": "remotion render ArmeTecFilmVertical out/armetec-film-9x16.mp4",
-    "render:horizontal": "remotion render ArmeTecFilmHorizontal out/armetec-film-16x9.mp4"
+    "render:horizontal": "remotion render ArmeTecFilmHorizontal out/armetec-film-16x9.mp4",
+    "render:film02": "remotion render ArmeTecFilm02 out/armetec-film02-9x16.mp4"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",
