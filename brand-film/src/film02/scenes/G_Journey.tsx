@@ -171,7 +171,7 @@ export const G_Journey: React.FC<{from: number}> = ({from}) => {
           <Tap key={i} x={x} y={y} at={at} f={f} />
         ))}
       </Screen2D>
-      <Title f={f} at={s2(90.2)} out={s2(93.9)} lines={[keyline('MAIS PREPARADO', 92), keyline('PARA COMPRAR.', 92, COLORS.accentSoft)]} />
+      <Title f={f} at={s2(90.2)} out={s2(93.4)} lines={[keyline('MAIS PREPARADO', 92), keyline('PARA COMPRAR.', 92, COLORS.accentSoft)]} />
     </AbsoluteFill>
   );
 };

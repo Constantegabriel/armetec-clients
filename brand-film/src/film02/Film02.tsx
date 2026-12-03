@@ -14,6 +14,7 @@ import {D_Presente} from './scenes/D_Presente';
 import {E_Catalog} from './scenes/E_Catalog';
 import {F_WhatsApp} from './scenes/F_WhatsApp';
 import {G_Journey} from './scenes/G_Journey';
+import {H_Devices} from './scenes/H_Devices';
 
 /**
  * ARMETEC — CINEMATIC BRAND FILM 02 · "Sua vitrine digital nunca fecha".
@@ -32,6 +33,7 @@ export const BLOCKS2: Block[] = [
   {name: '10-14 Imagens / Categorias / Especificações / Informações / Tudo', from: s2(53.6), to: s2(72.7), C: E_Catalog, enter: {type: 'dissolve', frames: 18}},
   {name: '15-16 Fotos / Perguntas', from: s2(72.4), to: s2(85.9), C: F_WhatsApp, enter: {type: 'dissolve', frames: 20}},
   {name: '17 Jornada completa', from: s2(85.6), to: s2(94.7), C: G_Journey},
+  {name: '18 Celular / notebook / tablet', from: s2(94.4), to: s2(99.7), C: H_Devices},
 ];
 
 export const Film02: React.FC = () => (
