@@ -14,8 +14,9 @@ import wave
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-cfg = json.load(open(os.path.join(ROOT, 'src/config/narration-map.json')))
-TLP = os.path.join(ROOT, 'src/config/timeline.json')
+cfg = json.load(open(os.path.join(ROOT, os.environ.get('FILM_NARRATION_MAP', 'src/config/narration-map.json'))))
+TLP = os.path.join(ROOT, os.environ.get('FILM_TIMELINE', 'src/config/timeline.json'))
+NARR_OUT = os.environ.get('FILM_NARRATION_OUT', 'public/audio/narration.wav')
 tl = json.load(open(TLP))
 SR = 48000
 src = os.path.join(ROOT, 'public', cfg['source'])
@@ -42,7 +43,7 @@ for s in cfg['segments']:
     prev_end = at + (b - a)
 # loudness: speech peak-normalised with headroom (final mix ducks the sound design)
 out = out / max(1e-9, np.abs(out).max()) * 0.89
-with wave.open(os.path.join(ROOT, 'public/audio/narration.wav'), 'wb') as w:
+with wave.open(os.path.join(ROOT, NARR_OUT), 'wb') as w:
     w.setnchannels(1)
     w.setsampwidth(2)
     w.setframerate(SR)

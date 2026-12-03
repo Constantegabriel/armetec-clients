@@ -1,0 +1,46 @@
+import React from 'react';
+import {AbsoluteFill, Sequence} from 'remotion';
+import {AmbientDust} from '../components/Ambient';
+import {FilmGrain, Vignette} from '../components/PostFX';
+import {Enter, type EnterType} from '../transitions/Enter';
+import {Fonts2} from './kit/Fonts';
+import {Soundtrack2} from './Soundtrack2';
+import {s2, DURATION2} from './time';
+import timeline from './timeline.json';
+import {A_Store} from './scenes/A_Store';
+import {B_Night, B_Tunnel} from './scenes/B_Night';
+import {C_Decide} from './scenes/C_Decide';
+
+/**
+ * ARMETEC — CINEMATIC BRAND FILM 02 · "Sua vitrine digital nunca fecha".
+ * Independent composition (own timeline, scenes and audio); shares the film 01
+ * camera model, typography system, devices, post FX and brand signature.
+ */
+type Block = {from: number; to: number; C: React.FC<{from: number}>; name: string; enter?: {type: EnterType; frames: number}};
+const B = timeline.beats;
+
+export const BLOCKS2: Block[] = [
+  {name: '01-02 Abrir / Fechar', from: 0, to: s2(12.9), C: A_Store},
+  {name: '03 Seus clientes continuam procurando', from: s2(12.6), to: s2(21.1), C: B_Night, enter: {type: 'dissolve', frames: 18}},
+  {name: '04 Enquanto você descansa', from: s2(20.8), to: s2(25.6), C: B_Tunnel},
+  {name: '05-07 Comparar / Informar / Decidir', from: s2(25.6), to: s2(38.9), C: C_Decide},
+];
+
+export const Film02: React.FC = () => (
+  <Fonts2>
+    <AbsoluteFill style={{background: '#050505'}}>
+      {BLOCKS2.map(({from, to, C, name, enter}) => (
+        <Sequence key={name} name={name} from={from} durationInFrames={Math.min(to, DURATION2) - from}>
+          <Enter type={enter?.type ?? 'none'} frames={enter?.frames ?? 0}>
+            <C from={from} />
+          </Enter>
+        </Sequence>
+      ))}
+      <AmbientDust count={40} opacity={0.7} />
+      <Vignette />
+      <FilmGrain />
+      <Soundtrack2 />
+    </AbsoluteFill>
+  </Fonts2>
+);
+export {B as BEATS2};

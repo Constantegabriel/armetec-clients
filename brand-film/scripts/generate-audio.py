@@ -17,7 +17,9 @@ import wave
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TL = json.load(open(os.path.join(ROOT, 'src/config/timeline.json')))
+TL_PATH = os.environ.get('FILM_TIMELINE', 'src/config/timeline.json')  # film 02: src/film02/timeline.json
+TL = json.load(open(os.path.join(ROOT, TL_PATH)))
+SFX_OUT = os.environ.get('FILM_SFX_OUT', 'public/audio/sounddesign.wav')
 SR = 48000
 DUR = TL['durationSeconds']
 rng = np.random.default_rng(20261)  # fixed seed: reproducible
@@ -699,5 +701,5 @@ if __name__ == '__main__':
     t = np.arange(N) / SR
     out *= np.clip((DUR - t) / 0.4, 0, 1)[:, None]
     out = norm(out, 0.89)
-    write(os.path.join(ROOT, 'public/audio/sounddesign.wav'), out)
-    print(f'sounddesign.wav {DUR}s, {len(TL["sfx"])} cues')
+    write(os.path.join(ROOT, SFX_OUT), out)
+    print(f'{SFX_OUT} {DUR}s, {len(TL["sfx"])} cues')
