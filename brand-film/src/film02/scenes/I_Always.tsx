@@ -61,9 +61,9 @@ export const I_24h: React.FC<{from: number}> = ({from}) => {
   const lights = morning;
   const open = prog(f, s2(103.45), s2(103.75), EASE.inOut);
   const keys: SmoothKey[] = [
-    {f: STORE, pos: [-80, -120, 3700], target: [60, -80, 0], lens: 30, aperture: 0.4},
-    {f: LAPSE + 20, pos: [-40, -150, 3500], target: [60, -80, 0], lens: 30, aperture: 0.4},
-    {f: END19, pos: [-20, -180, 3300], target: [20, -70, 0], lens: 30, aperture: 0.4},
+    {f: STORE, pos: [-80, -570, 3700], target: [60, -530, 0], lens: 30, aperture: 0.4},
+    {f: LAPSE + 20, pos: [-40, -600, 3500], target: [60, -530, 0], lens: 30, aperture: 0.4},
+    {f: END19, pos: [-20, -630, 3300], target: [20, -520, 0], lens: 30, aperture: 0.4},
   ];
   const cam = camSmooth(f, keys, 0.6);
   const enter = prog(f, STORE, STORE + 24, EASE.out);
@@ -75,7 +75,7 @@ export const I_24h: React.FC<{from: number}> = ({from}) => {
       <CssWorld cam={cam}>
         <Storefront min={min} lights={lights} open={open} />
         {/* the catalogue stays available */}
-        <Phone x={-330} y={400} z={1650} ry={14} rx={4} lit={1} light={1} screen={
+        <Phone x={-330} y={80} z={1650} ry={14} rx={4} lit={1} light={1} screen={
           <div style={{width: 386, height: 864, position: 'relative'}}>
             <CatalogView mode="mobile" W={386} H={864} topInset={44} from={{ids: idsFor(0), cat: 0}} scroll={prog(f, STORE + 30, END19, EASE.inOut) * 180} />
             <div style={{position: 'absolute', left: 0, right: 0, top: 0}}>

@@ -93,135 +93,208 @@ const Sign: React.FC<{open: number; lights: number}> = ({open, lights}) => {
   );
 };
 
-export const STORE = {w: 2600, h: 1700, winW: 1180, winH: 820, doorW: 420, doorH: 980, floorY: 620} as const;
+export const STORE = {w: 2600, h: 1700, winW: 1180, winH: 820, doorW: 420, doorH: 1080, floorY: 620} as const;
+
+// facade geometry (x: −1300..1300, y: −1080 (top) .. 620 (floor))
+const GL = {x0: -1080, x1: 1080, top: -540}; // glass opening
+const DEPTH = 760; // interior depth behind the glass
+const MULLIONS = [-1080, -640, -200, 240, 500, 940, 1080];
+const SLABS: Array<{id: string; x: number; z: number; ry: number; w: number; h: number}> = [
+  {id: 'taj-mahal', x: -820, z: -520, ry: 8, w: 330, h: 860},
+  {id: 'calacatta-oro', x: -430, z: -600, ry: 3, w: 330, h: 860},
+  {id: 'nero-marquina', x: -40, z: -560, ry: -2, w: 330, h: 860},
+  {id: 'verde-alpi', x: 330, z: -640, ry: -6, w: 300, h: 820},
+  {id: 'azul-macaubas', x: 760, z: -600, ry: -10, w: 300, h: 820},
+];
 
 export const Storefront: React.FC<{min: number; lights: number; open: number; clockGlow?: number; digital?: number; digitalTime?: string}> = ({min, lights, open, clockGlow = 0, digital = 0}) => {
   const d = daylight(min);
   const amb = lerp(0.16, 1, d.sun) * (1 - d.night * 0.85);
   const tint = d.warm;
-  // sun shadow sweeping across the facade during the day
   const shadowX = lerp(-30, 130, clamp((d.h - 7) / 11));
   const F = STORE.floorY;
-  const inner = (0.12 + 0.88 * lights);
+  const inner = 0.07 + 0.93 * lights;
+  const glassH = F - GL.top;
+  const glassCY = (F + GL.top) / 2;
+  const glassW = GL.x1 - GL.x0;
+  const dayWash = `rgba(${Math.round(255 - tint * 10)},${Math.round(236 - tint * 70)},${Math.round(215 - tint * 140)},${0.42 * amb})`;
+  const nightDim = `rgba(2,3,6,${0.6 * (1 - amb)})`;
+  const warmSpot = (a: number) => `rgba(255,224,178,${a * lights})`;
   return (
     <Group x={0} y={0} z={0}>
-      {/* sky glow behind the building edges */}
-      <Plane x={0} y={-200} z={-900} w={7000} h={4200} sharp>
+      {/* sky glow behind the building */}
+      <Plane x={0} y={-200} z={-1400} w={7000} h={4200} sharp>
         <div style={{width: '100%', height: '100%', background: `radial-gradient(ellipse 60% 50% at 50% 40%, rgba(${Math.round(lerp(40, 255, amb) * (1 - tint * 0.1))},${Math.round(lerp(50, 214, amb) - tint * 40)},${Math.round(lerp(80, 170, amb) - tint * 90)},${0.3 + 0.55 * amb}), rgba(5,5,6,0) 72%)`}} />
       </Plane>
-      {/* facade (stone) */}
-      <Plane x={0} y={STORE.floorY - STORE.h / 2} z={0} w={STORE.w} h={STORE.h} sharp>
-        <div style={{width: '100%', height: '100%', position: 'relative', overflow: 'hidden', background: '#141312', clipPath: `path(evenodd, 'M0 0 H2600 V1700 H0 Z M290 730 H1470 V1550 H290 Z M1810 720 H2230 V1700 H1810 Z')`}}>
-          <Photo id="preto-sao-gabriel" wide style={{position: 'absolute', inset: 0, opacity: 0.55}} sheen={0} />
-          {/* stone panel joints */}
-          {Array.from({length: 7}, (_, i) => (
-            <div key={i} style={{position: 'absolute', left: (i + 1) * (STORE.w / 8), top: 0, bottom: 0, width: 2, background: 'rgba(0,0,0,0.55)'}} />
-          ))}
-          {Array.from({length: 4}, (_, i) => (
-            <div key={i} style={{position: 'absolute', top: (i + 1) * (STORE.h / 5), left: 0, right: 0, height: 2, background: 'rgba(0,0,0,0.45)'}} />
-          ))}
-          {/* daylight + sun shadow */}
-          <div style={{position: 'absolute', inset: 0, background: `rgba(${Math.round(255 - tint * 10)},${Math.round(236 - tint * 70)},${Math.round(215 - tint * 140)},${0.5 * amb})`, mixBlendMode: 'screen'}} />
-          <div style={{position: 'absolute', inset: 0, background: `linear-gradient(115deg, rgba(0,0,0,0) ${shadowX - 30}%, rgba(0,0,0,${0.62 * d.sun}) ${shadowX}%, rgba(0,0,0,${0.62 * d.sun}) 100%)`}} />
-          <div style={{position: 'absolute', inset: 0, background: `rgba(2,3,6,${0.55 * (1 - amb)})`}} />
-        </div>
-      </Plane>
-      {/* backlit lettering */}
-      <Plane x={-120} y={-760} z={6} w={1200} h={200} sharp>
-        <div style={{width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 30}}>
+
+      {/* ───────── interior (seen through the glass) */}
+      <Group x={0} y={0} z={0}>
+        {/* back wall: vein-cut travertine */}
+        <Plane x={0} y={glassCY} z={-DEPTH} w={glassW + 40} h={glassH + 40} sharp>
+          <div style={{width: '100%', height: '100%', position: 'relative', overflow: 'hidden', filter: `brightness(${inner})`}}>
+            <Photo id="travertino-romano" wide style={{position: 'absolute', inset: 0}} sheen={0} />
+            {[0.2, 0.4, 0.6, 0.8].map((x) => (
+              <div key={x} style={{position: 'absolute', left: `${x * 100}%`, top: 0, bottom: 0, width: 2, background: 'rgba(60,45,30,0.35)'}} />
+            ))}
+            <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(20,14,8,0.15), rgba(20,14,8,0.55))'}} />
+          </div>
+        </Plane>
+        {/* side walls */}
+        <Plane x={GL.x0 + 20} y={glassCY + 20} z={-DEPTH / 2 - 30} ry={90} w={DEPTH - 60} h={glassH - 40} sharp>
+          <div style={{width: '100%', height: '100%', background: 'linear-gradient(90deg, #2a241d, #4a3f33)', filter: `brightness(${inner})`}} />
+        </Plane>
+        <Plane x={GL.x1 - 20} y={glassCY + 20} z={-DEPTH / 2 - 30} ry={-90} w={DEPTH - 60} h={glassH - 40} sharp>
+          <div style={{width: '100%', height: '100%', background: 'linear-gradient(270deg, #2a241d, #4a3f33)', filter: `brightness(${inner})`}} />
+        </Plane>
+        {/* ceiling with recessed spots */}
+        <Plane x={0} y={GL.top + 20} z={-DEPTH / 2 - 30} rx={-90} w={glassW - 40} h={DEPTH - 60} sharp>
+          <div style={{width: '100%', height: '100%', position: 'relative', background: '#1c1814', filter: `brightness(${0.5 + 0.5 * inner})`}}>
+            {SLABS.map((sl) => (
+              <div key={sl.id} style={{position: 'absolute', left: sl.x - GL.x0 - 14, top: DEPTH + sl.z - 14, width: 28, height: 28, borderRadius: 28, background: lights > 0.05 ? `rgba(255,238,205,${0.3 + 0.7 * lights})` : '#2a2622', boxShadow: `0 0 ${40 * lights}px ${warmSpot(0.9)}`}} />
+            ))}
+          </div>
+        </Plane>
+        {/* polished floor */}
+        <Plane x={0} y={F} z={-DEPTH / 2} rx={90} w={glassW} h={DEPTH} sharp>
+          <div style={{width: '100%', height: '100%', position: 'relative', overflow: 'hidden', filter: `brightness(${inner})`}}>
+            <Photo id="cimento-urbano" wide style={{position: 'absolute', inset: 0}} sheen={0} />
+            <div style={{position: 'absolute', inset: 0, background: 'rgba(30,24,18,0.55)'}} />
+            {SLABS.map((sl) => (
+              <div key={sl.id} style={{position: 'absolute', left: sl.x - GL.x0 - 260, top: DEPTH + sl.z - 120, width: 520, height: 460, background: `radial-gradient(ellipse 50% 50% at 50% 30%, rgba(255,226,180,0.45), transparent 70%)`}} />
+            ))}
+          </div>
+        </Plane>
+        {/* light cones */}
+        {SLABS.map((sl) => (
+          <Plane key={`c${sl.id}`} x={sl.x} y={GL.top + 420} z={sl.z + 60} w={560} h={900} opacity={lights} sharp>
+            <div style={{width: '100%', height: '100%', background: `radial-gradient(ellipse 40% 60% at 50% 0%, ${warmSpot(0.22)}, transparent 75%)`}} />
+          </Plane>
+        ))}
+        {/* standing slabs on A-frame easels */}
+        {SLABS.map((sl) => (
+          <React.Fragment key={sl.id}>
+            <Plane x={sl.x} y={F - 20 - sl.h / 2} z={sl.z} ry={sl.ry} w={sl.w} h={sl.h} sharp>
+              <div style={{width: '100%', height: '100%', position: 'relative', overflow: 'hidden', boxShadow: '0 0 0 3px #15120e', filter: `brightness(${0.1 + 0.95 * lights})`}}>
+                <Photo id={sl.id} style={{position: 'absolute', inset: 0}} sheen={0.35} />
+                <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(255,236,200,0.28), rgba(0,0,0,0) 40%, rgba(0,0,0,0.35))'}} />
+              </div>
+            </Plane>
+            <Plane x={sl.x} y={F - 10} z={sl.z + 6} ry={sl.ry} w={sl.w + 30} h={20} sharp>
+              <div style={{width: '100%', height: '100%', background: '#0d0b09'}} />
+            </Plane>
+          </React.Fragment>
+        ))}
+      </Group>
+
+      {/* ───────── facade shell: fascia band (Nero Marquina) + concrete piers */}
+      {(() => {
+        const fasciaH = GL.top + 1080;
+        const top = F - STORE.h;
+        const pierW = 1300 + GL.x0;
+        const light = (
+          <>
+            <div style={{position: 'absolute', inset: 0, background: dayWash, mixBlendMode: 'screen'}} />
+            <div style={{position: 'absolute', inset: 0, background: `linear-gradient(115deg, rgba(0,0,0,0) ${shadowX - 30}%, rgba(0,0,0,${0.5 * d.sun}) ${shadowX}%, rgba(0,0,0,${0.5 * d.sun}) 100%)`}} />
+            <div style={{position: 'absolute', inset: 0, background: nightDim}} />
+          </>
+        );
+        return (
+          <>
+            <Plane x={0} y={top + fasciaH / 2} z={0} w={STORE.w} h={fasciaH} sharp>
+              <div style={{width: '100%', height: '100%', position: 'relative', overflow: 'hidden'}}>
+                <Photo id="nero-marquina" wide style={{position: 'absolute', inset: 0}} sheen={0.15} />
+                <div style={{position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.25)'}} />
+                <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 60, background: 'linear-gradient(180deg, #3a3328, #0c0b0a)'}} />
+                <div style={{position: 'absolute', left: 0, right: 0, bottom: 60, height: 4, background: 'linear-gradient(90deg, #6d5a3a, #d6b77e, #6d5a3a)'}} />
+                {light}
+                <div style={{position: 'absolute', left: pierW, width: GL.x1 - GL.x0, bottom: 0, height: 110, background: `radial-gradient(ellipse 50% 100% at 50% 100%, ${warmSpot(0.35)}, transparent 70%)`}} />
+              </div>
+            </Plane>
+            {[-1, 1].map((side) => (
+              <Plane key={side} x={side * (1300 - pierW / 2)} y={GL.top + (F - GL.top) / 2} z={0} w={pierW} h={F - GL.top} sharp>
+                <div style={{width: '100%', height: '100%', position: 'relative', overflow: 'hidden'}}>
+                  <Photo id="cimento-urbano" wide style={{position: 'absolute', inset: 0}} sheen={0} />
+                  {[1, 2].map((i) => (
+                    <div key={i} style={{position: 'absolute', left: 0, right: 0, top: i * 386, height: 2, background: 'rgba(0,0,0,0.25)'}} />
+                  ))}
+                  {light}
+                </div>
+              </Plane>
+            ))}
+          </>
+        );
+      })()}
+
+      {/* backlit lettering on the fascia */}
+      <Plane x={-120} y={-800} z={8} w={1300} h={220} sharp>
+        <div style={{width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 34}}>
           <div style={{filter: `drop-shadow(0 0 ${26 * lights}px rgba(226,205,164,${0.8 * lights}))`}}>
-            <ClientMark size={132} color={lights > 0.05 ? `rgba(226,205,164,${0.35 + 0.65 * lights})` : '#3a352c'} />
+            <ClientMark size={140} color={lights > 0.05 ? `rgba(226,205,164,${0.45 + 0.55 * lights})` : '#6f6248'} />
           </div>
           <div style={{display: 'flex', flexDirection: 'column', lineHeight: 1}}>
-            <div style={{fontFamily: LV.sans, fontWeight: 600, fontSize: 34, letterSpacing: '0.62em', color: `rgba(201,166,107,${0.35 + 0.6 * lights})`, marginBottom: 8}}>MARMORARIA</div>
-            <div style={{fontFamily: LV.serif, fontWeight: 600, fontSize: 112, letterSpacing: '0.01em', whiteSpace: 'nowrap', color: `rgba(${Math.round(lerp(70, 243, lights))},${Math.round(lerp(64, 236, lights))},${Math.round(lerp(56, 220, lights))},1)`, textShadow: lights > 0.05 ? `0 0 ${40 * lights}px rgba(226,205,164,${0.6 * lights})` : undefined}}>Florianópolis</div>
+            <div style={{fontFamily: LV.sans, fontWeight: 600, fontSize: 34, letterSpacing: '0.62em', color: `rgba(201,166,107,${0.45 + 0.55 * lights})`, marginBottom: 8}}>MARMORARIA</div>
+            <div style={{fontFamily: LV.serif, fontWeight: 600, fontSize: 116, letterSpacing: '0.01em', whiteSpace: 'nowrap', color: `rgba(${Math.round(lerp(150, 246, lights))},${Math.round(lerp(132, 238, lights))},${Math.round(lerp(100, 222, lights))},1)`, textShadow: lights > 0.05 ? `0 0 ${40 * lights}px rgba(226,205,164,${0.6 * lights})` : '0 2px 0 rgba(0,0,0,0.6)'}}>Florianópolis</div>
           </div>
         </div>
       </Plane>
-      <Plane x={-120} y={-650} z={6} w={900} h={50} sharp>
-        <div style={{width: '100%', textAlign: 'center', fontFamily: LV.sans, fontSize: 24, letterSpacing: '0.36em', color: `rgba(201,166,107,${0.35 + 0.6 * lights})`}}>MÁRMORES · GRANITOS · QUARTZITOS</div>
+
+      {/* ───────── glass curtain wall: reflections + slim black frames */}
+      <Plane x={0} y={glassCY} z={2} w={glassW} h={glassH} sharp>
+        <div style={{width: '100%', height: '100%', position: 'relative', background: `linear-gradient(104deg, rgba(255,255,255,${0.03 + 0.12 * amb}) 0%, rgba(255,255,255,0) 22%, rgba(255,255,255,${0.02 + 0.08 * amb}) 46%, rgba(255,255,255,0) 54%, rgba(180,200,220,${0.05 + 0.1 * amb}) 100%)`}}>
+          {MULLIONS.map((x) => (
+            <div key={x} style={{position: 'absolute', left: x - GL.x0 - 9, top: 0, bottom: 0, width: 18, background: 'linear-gradient(90deg, #0b0b0c, #2a2a2c, #0b0b0c)'}} />
+          ))}
+          {/* transom bar + base */}
+          <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 22, background: '#0d0d0e'}} />
+          <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 26, background: '#0d0d0e'}} />
+          {/* vinyl hours on the glass, next to the door */}
+          <div style={{position: 'absolute', left: 280 - GL.x0 - 260 + 60, top: 640, width: 200, fontFamily: LV.sans, color: `rgba(243,239,232,${0.65 + 0.3 * Math.max(amb, lights)})`, textAlign: 'right'}}>
+            <div style={{fontSize: 15, letterSpacing: '0.34em', color: LV.sandSoft}}>HORÁRIO</div>
+            <div style={{fontSize: 21, marginTop: 10, fontWeight: 600}}>Seg–Sex 08–18h</div>
+            <div style={{fontSize: 21, marginTop: 4, fontWeight: 600}}>Sáb 08–12h</div>
+            <div style={{fontSize: 14, marginTop: 10, opacity: 0.75}}>{CLIENT.domain}</div>
+          </div>
+        </div>
       </Plane>
-      {/* shop window — deep box */}
-      <Group x={-420} y={60} z={0}>
-        <Plane x={0} y={0} z={-260} w={STORE.winW} h={STORE.winH} sharp>
-          <div style={{width: '100%', height: '100%', position: 'relative', overflow: 'hidden', background: '#0b0a09', filter: `brightness(${inner})`}}>
-            <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse 80% 70% at 50% 0%, #3a3326, #0e0d0b 70%)'}} />
-            {['calacatta-oro', 'taj-mahal', 'nero-marquina', 'verde-alpi'].map((id, i) => (
-              <div key={id} style={{position: 'absolute', left: 70 + i * 268, top: 120, width: 230, height: 560, borderRadius: 4, overflow: 'hidden', boxShadow: '0 30px 50px rgba(0,0,0,0.6)'}}>
-                <Photo id={id} style={{width: '100%', height: '100%'}} sheen={0.4} />
-                <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(255,240,210,0.25), transparent 45%)'}} />
-              </div>
-            ))}
-            {[0, 1, 2, 3].map((i) => (
-              <div key={i} style={{position: 'absolute', left: 70 + i * 268 + 115 - 160, top: -40, width: 320, height: 420, background: 'radial-gradient(ellipse 50% 60% at 50% 0%, rgba(255,232,190,0.35), transparent 70%)'}} />
-            ))}
-            <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 140, background: 'linear-gradient(180deg, #17140f, #0b0a08)'}} />
+
+      {/* door: pivot glass with a long brass pull and the hanging sign */}
+      <Group x={720} y={F - STORE.doorH / 2 + 13} z={4}>
+        <Plane x={0} y={0} z={0} w={STORE.doorW + 20} h={STORE.doorH - 26} sharp>
+          <div style={{width: '100%', height: '100%', position: 'relative', boxShadow: 'inset 0 0 0 14px #0c0c0d', background: `linear-gradient(112deg, rgba(255,255,255,${0.04 + 0.08 * amb}), transparent 40%)`}}>
+            <div style={{position: 'absolute', left: 44, top: '30%', width: 14, height: 380, borderRadius: 7, background: 'linear-gradient(90deg,#6d5a3a,#e6c98f,#7a6544)', boxShadow: '4px 0 10px rgba(0,0,0,0.5)'}} />
           </div>
         </Plane>
-        {/* window reveal sides */}
-        <Plane x={-STORE.winW / 2} y={0} z={-130} ry={90} w={260} h={STORE.winH} sharp>
-          <div style={{width: '100%', height: '100%', background: `linear-gradient(90deg, #1b1916, #0d0c0a)`, filter: `brightness(${0.4 + 0.6 * inner})`}} />
-        </Plane>
-        <Plane x={STORE.winW / 2} y={0} z={-130} ry={-90} w={260} h={STORE.winH} sharp>
-          <div style={{width: '100%', height: '100%', background: `linear-gradient(270deg, #1b1916, #0d0c0a)`, filter: `brightness(${0.4 + 0.6 * inner})`}} />
-        </Plane>
-        <Plane x={0} y={-STORE.winH / 2} z={-130} rx={-90} w={STORE.winW} h={260} sharp>
-          <div style={{width: '100%', height: '100%', background: '#100f0d', boxShadow: `inset 0 0 80px rgba(255,226,170,${0.25 * lights})`}} />
-        </Plane>
-        {/* glass with reflection */}
-        <Plane x={0} y={0} z={2} w={STORE.winW} h={STORE.winH} sharp>
-          <div style={{width: '100%', height: '100%', boxShadow: 'inset 0 0 0 10px #232220, inset 0 0 0 12px #3a3834', background: `linear-gradient(105deg, rgba(255,255,255,${0.02 + 0.07 * amb}) 0%, rgba(255,255,255,0) 30%, rgba(255,255,255,${0.04 + 0.05 * amb}) 52%, rgba(255,255,255,0) 60%)`}} />
-        </Plane>
-      </Group>
-      {/* door */}
-      <Group x={720} y={F - STORE.doorH / 2} z={0}>
-        <Plane x={0} y={0} z={-30} w={STORE.doorW} h={STORE.doorH} sharp>
-          <div style={{width: '100%', height: '100%', background: '#0c0b0a', position: 'relative', overflow: 'hidden', filter: `brightness(${inner})`}}>
-            <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse 90% 60% at 50% 10%, #4a4030, #0c0b0a 75%)'}} />
-          </div>
-        </Plane>
-        <Plane x={0} y={0} z={2} w={STORE.doorW} h={STORE.doorH} sharp>
-          <div style={{width: '100%', height: '100%', boxShadow: 'inset 0 0 0 12px #232220, inset 0 0 0 14px #3a3834', background: `linear-gradient(110deg, rgba(255,255,255,${0.03 + 0.06 * amb}), transparent 40%)`}}>
-            <div style={{position: 'absolute', right: 34, top: '48%', width: 10, height: 160, borderRadius: 6, background: 'linear-gradient(90deg,#8d8a83,#e3dfd7,#7b7871)'}} />
-          </div>
-        </Plane>
-        {/* cord + sign */}
-        <Plane x={0} y={-300} z={12} w={4} h={120} sharp>
+        <Plane x={0} y={-150} z={10} w={4} h={70} sharp>
           <div style={{width: '100%', height: '100%', background: '#8a857b'}} />
         </Plane>
-        <Group x={0} y={-200} z={14}>
+        <Group x={0} y={-80} z={12}>
           <Plane x={0} y={0} z={0} w={250} h={92} sharp>
             <Sign open={open} lights={Math.max(lights, amb)} />
           </Plane>
         </Group>
       </Group>
-      {/* opening-hours plaque */}
-      <Plane x={340} y={150} z={4} w={300} h={210} sharp>
-        <div style={{width: '100%', height: '100%', borderRadius: 8, background: 'rgba(20,19,17,0.9)', boxShadow: `inset 0 0 0 1px rgba(201,166,107,0.4)`, padding: '24px 26px', boxSizing: 'border-box', fontFamily: LV.sans, color: `rgba(243,239,232,${0.5 + 0.5 * Math.max(amb, lights)})`}}>
-          <div style={{fontSize: 16, letterSpacing: '0.3em', color: LV.sand}}>HORÁRIO</div>
-          <div style={{fontSize: 22, marginTop: 14}}>Seg a Sex</div>
-          <div style={{fontSize: 30, fontWeight: 600}}>08:00 – 18:00</div>
-          <div style={{fontSize: 18, marginTop: 6, opacity: 0.7}}>{CLIENT.domain}</div>
-        </div>
-      </Plane>
-      {/* street clock on a bracket */}
-      <Plane x={720} y={-430} z={70} w={320} h={320} sharp>
+
+      {/* street clock on a bracket from the fascia */}
+      <Plane x={720} y={-330} z={70} w={320} h={320} sharp>
         <WallClock min={min} size={320} glow={clockGlow} digital={digital} />
       </Plane>
-      <Plane x={720} y={-430} z={34} w={60} h={60} sharp>
-        <div style={{width: '100%', height: '100%', borderRadius: 30, background: '#2a2926'}} />
+      <Plane x={720} y={-515} z={60} w={16} h={60} sharp>
+        <div style={{width: '100%', height: '100%', background: '#1c1c1e'}} />
       </Plane>
-      {/* pavement: strips (small layers keep the GPU compositor happy) with interior light spill */}
+
+      {/* pavement: large concrete tiles, wet sheen, interior light spill */}
       {Array.from({length: 10}, (_, i) => {
         const z = 90 + i * 180;
         const k = i / 9;
-        const spill = (1 - k) * lights;
+        const spill = (1 - k * 0.8) * lights;
         return (
-          <Plane key={i} x={0} y={F} z={z} rx={90} w={STORE.w + 1600} h={182} sharp>
-            <div style={{width: '100%', height: '100%', position: 'relative', background: `rgb(${Math.round(lerp(46, 16, k) + 30 * amb)},${Math.round(lerp(43, 15, k) + 28 * amb)},${Math.round(lerp(38, 14, k) + 24 * amb)})`}}>
-              <div style={{position: 'absolute', left: '30%', width: '28%', top: 0, bottom: 0, background: `radial-gradient(ellipse 50% 140% at 50% 50%, rgba(255,226,170,${0.4 * spill}), transparent 70%)`}} />
-              <div style={{position: 'absolute', left: '62%', width: '10%', top: 0, bottom: 0, background: `radial-gradient(ellipse 50% 140% at 50% 50%, rgba(255,226,170,${0.32 * spill}), transparent 70%)`}} />
-              <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 2, background: 'rgba(0,0,0,0.35)'}} />
+          <Plane key={i} x={0} y={F} z={z} rx={90} w={STORE.w + 6000} h={182} sharp>
+            <div style={{width: '100%', height: '100%', position: 'relative', background: `rgb(${Math.round(lerp(58, 18, k) + 34 * amb)},${Math.round(lerp(56, 17, k) + 32 * amb)},${Math.round(lerp(52, 16, k) + 28 * amb)})`}}>
+              <div style={{position: 'absolute', left: '18%', width: '64%', top: 0, bottom: 0, background: `radial-gradient(ellipse 50% 160% at 50% 0%, ${warmSpot(0.42 * (1 - k))}, transparent 70%)`, opacity: spill > 0 ? 1 : 0}} />
+              {Array.from({length: 9}, (_, j) => (
+                <div key={j} style={{position: 'absolute', left: `${(j + 1) * 10}%`, top: 0, bottom: 0, width: 2, background: 'rgba(0,0,0,0.28)'}} />
+              ))}
+              <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 2, background: 'rgba(0,0,0,0.3)'}} />
             </div>
           </Plane>
         );

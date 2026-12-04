@@ -28,7 +28,7 @@ const B = timeline.beats;
 
 export const BLOCKS2: Block[] = [
   {name: '01-02 Abrir / Fechar', from: 0, to: s2(12.9), C: A_Store},
-  {name: '03 Seus clientes continuam procurando', from: s2(12.6), to: s2(21.1), C: B_Night, enter: {type: 'dissolve', frames: 18}},
+  {name: '03 Seus clientes continuam procurando', from: s2(12.6), to: s2(21.7), C: B_Night, enter: {type: 'dissolve', frames: 18}},
   {name: '04 Enquanto você descansa', from: s2(20.8), to: s2(25.6), C: B_Tunnel},
   {name: '05-07 Comparar / Informar / Decidir', from: s2(25.6), to: s2(38.9), C: C_Decide},
   {name: '08-09 Presente / Sites', from: s2(38.6), to: s2(53.9), C: D_Presente, enter: {type: 'dissolve', frames: 24}},

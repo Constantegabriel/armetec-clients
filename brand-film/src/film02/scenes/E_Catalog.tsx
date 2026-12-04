@@ -42,23 +42,54 @@ const SX = (1080 - SW) / 2;
 const SY = 480;
 const TOP = 44; // status bar inset inside the UI
 
-// gallery mosaic (full frame)
-const COLS = [
-  ['nero-marquina', 'travertino-romano', 'verde-alpi', 'metro-salvia'],
-  ['taj-mahal', 'calacatta-oro', 'hexagono-terracota', 'branco-itaunas'],
-  ['azul-macaubas', 'terrazzo-bianco', 'preto-sao-gabriel', 'cimento-urbano'],
-];
-const HEIGHTS = [
-  [420, 360, 480, 400],
-  [300, 520, 380, 420],
-  [460, 340, 420, 380],
-];
-const GAP = 12;
-const CW = (1080 - GAP * 4) / 3;
-const cellRect = (c: number, r: number, drift: number) => {
-  const y0 = HEIGHTS[c].slice(0, r).reduce((a, b) => a + b + GAP, 0);
-  return {x: GAP + c * (CW + GAP), y: GAP + y0 - drift + (c === 1 ? -60 : 0) + 120, w: CW, h: HEIGHTS[c][r]};
-};
+// gallery cover-flow (full frame)
+const GAL = ['nero-marquina', 'taj-mahal', 'verde-alpi', 'azul-macaubas', 'calacatta-oro', 'travertino-romano', 'branco-itaunas'];
+const GAL_HERO = 4; // calacatta-oro = first card of the catalogue
+const GAL_W = 680;
+const GAL_H = 1020;
+const GAL_CY = 1040;
+
+const Gallery: React.FC<{f: number; pos: number; k: number; out: number}> = ({f, pos, k, out}) => (
+  <AbsoluteFill style={{perspective: 1800, opacity: k}}>
+    {GAL.map((id, i) => {
+      const d = i - pos;
+      if (Math.abs(d) > 2.6) return null;
+      if (i === GAL_HERO && out > 0) return null;
+      const ad = Math.min(Math.abs(d), 1.6);
+      const x = Math.sign(d) * (ad * 470 + Math.max(0, Math.abs(d) - 1.6) * 300);
+      const fade = i === GAL_HERO ? 1 : 1 - out;
+      return (
+        <div
+          key={id}
+          style={{
+            position: 'absolute',
+            left: 540 - GAL_W / 2,
+            top: GAL_CY - GAL_H / 2,
+            width: GAL_W,
+            height: GAL_H,
+            borderRadius: 28,
+            overflow: 'hidden',
+            transform: `translateX(${x}px) translateZ(${-ad * 260}px) rotateY(${-Math.sign(d) * ad * 24}deg)`,
+            zIndex: 10 - Math.round(Math.abs(d) * 2),
+            opacity: fade * (1 - Math.max(0, Math.abs(d) - 1.2) * 0.7),
+            boxShadow: '0 50px 110px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.08)',
+            filter: `brightness(${1 - ad * 0.28})`,
+          }}
+        >
+          <Photo id={id} zoom={1.14} panX={-d * 4} panY={((f % 600) / 600) * -2} style={{position: 'absolute', inset: 0}} sheen={0.3} />
+          <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 300, background: 'linear-gradient(180deg, transparent, rgba(8,8,9,0.82))'}} />
+          <div style={{position: 'absolute', left: 40, bottom: 40, right: 40, display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between'}}>
+            <div>
+              <div style={{fontFamily: LV.sans, fontSize: 20, letterSpacing: '0.3em', color: LV.sandSoft, fontWeight: 600}}>{P(id).cat.toUpperCase()}</div>
+              <div style={{fontFamily: LV.serif, fontSize: 64, color: '#fff', marginTop: 6, lineHeight: 1}}>{P(id).name}</div>
+            </div>
+            <div style={{fontFamily: LV.sans, fontSize: 20, color: 'rgba(255,255,255,0.75)', padding: '8px 14px', borderRadius: 99, background: 'rgba(0,0,0,0.4)'}}>{i + 1}/{GAL.length}</div>
+          </div>
+        </div>
+      );
+    })}
+  </AbsoluteFill>
+);
 
 const FILTERS_ON = ['Claro', 'Polido', 'Bancadas'];
 
@@ -90,23 +121,26 @@ const FilterSheet: React.FC<{f: number; k: number}> = ({f, k}) => (
   </div>
 );
 
-/** The "one place" interface (mobile home) — each block is a piece that flies in. */
-type PieceProps = {k: number; dx: number; dy: number; r: number; style: React.CSSProperties; children: React.ReactNode};
-const Piece: React.FC<PieceProps> = ({k, dx, dy, r, style, children}) => {
-  const e = EASE.inOut(k);
+/** The "one place" interface (mobile home). Assembled as an exploded view:
+ * every block descends onto its own floating layer above the tilted screen,
+ * then the stack closes into one flat interface. */
+type PieceProps = {k: number; layer: number; ex: number; style: React.CSSProperties; children: React.ReactNode};
+const Piece: React.FC<PieceProps> = ({k, layer, ex, style, children}) => {
+  const e = EASE.out(k);
+  const z = ex * (layer + 1) * 42 + (1 - e) * 380;
   return (
-    <div style={{position: 'absolute', ...style, transform: `translate(${(1 - e) * dx}px, ${(1 - e) * dy}px) rotate(${(1 - e) * r}deg) scale(${1 + (1 - e) * 0.18})`, opacity: clamp(k * 3), boxShadow: `0 ${30 * (1 - e)}px ${60 * (1 - e)}px rgba(0,0,0,${0.5 * (1 - e)})`}}>
+    <div style={{position: 'absolute', ...style, transform: `translateZ(${z}px)`, opacity: clamp(k * 2.2), filter: e < 0.98 ? `blur(${(1 - e) * 8}px)` : undefined, boxShadow: `0 ${ex * 26}px ${ex * 46}px rgba(0,0,0,${0.55 * ex})`}}>
       {children}
     </div>
   );
 };
 
-const Hub: React.FC<{f: number}> = ({f}) => {
-  const pk = (i: number) => prog(f, TUDO + 10 + i * 14, TUDO + 70 + i * 14);
+const Hub: React.FC<{f: number; ex: number}> = ({f, ex}) => {
+  const pk = (i: number) => prog(f, TUDO + 4 + i * 8, TUDO + 36 + i * 8);
   const panel: React.CSSProperties = {borderRadius: 14, background: LV.panel, boxShadow: `inset 0 0 0 1px ${LV.line}`};
   return (
     <>
-      <Piece k={pk(0)} dx={-260} dy={-380} r={-9} style={{left: 16, right: 16, top: 104, height: 214, borderRadius: 16, overflow: 'hidden'}}>
+      <Piece k={pk(0)} layer={0} ex={ex} style={{left: 16, right: 16, top: 104, height: 214, borderRadius: 16, overflow: 'hidden'}}>
         <Photo id="calacatta-oro" wide style={{position: 'absolute', inset: 0}} />
         <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(14,13,11,0.9), rgba(14,13,11,0.15))'}} />
         <div style={{position: 'absolute', left: 16, top: 26, fontFamily: LV.serif, fontSize: 30, lineHeight: 1.02, color: LV.text}}>
@@ -118,7 +152,7 @@ const Hub: React.FC<{f: number}> = ({f}) => {
           <SI name="image" size={14} color={LV.sand} /> Galeria · 48 fotos
         </div>
       </Piece>
-      <Piece k={pk(1)} dx={320} dy={-260} r={7} style={{left: 16, right: 0, top: 332, height: 36, display: 'flex', gap: 8}}>
+      <Piece k={pk(1)} layer={1} ex={ex} style={{left: 16, right: 0, top: 332, height: 36, display: 'flex', gap: 8}}>
         {['Mármore', 'Granito', 'Quartzito', 'Porcelanato'].map((c, i) => (
           <div key={c} style={{padding: '0 14px', height: 34, display: 'flex', alignItems: 'center', borderRadius: 99, fontSize: 13.5, fontWeight: 600, background: i === 0 ? LV.sand : 'transparent', color: i === 0 ? LV.bg : LV.mute, boxShadow: i === 0 ? undefined : `inset 0 0 0 1px ${LV.line}`}}>
             {c}
@@ -126,7 +160,7 @@ const Hub: React.FC<{f: number}> = ({f}) => {
         ))}
       </Piece>
       {['taj-mahal', 'nero-marquina'].map((id, i) => (
-        <Piece key={id} k={pk(2 + i)} dx={i ? 380 : -380} dy={60} r={i ? 10 : -10} style={{left: 16 + i * 183, top: 384, width: 171, height: 196, ...panel, overflow: 'hidden'}}>
+        <Piece key={id} k={pk(2 + i)} layer={2 + i} ex={ex} style={{left: 16 + i * 183, top: 384, width: 171, height: 196, ...panel, overflow: 'hidden'}}>
           <Photo id={id} style={{height: 128}} />
           <div style={{padding: '9px 11px'}}>
             <div style={{fontFamily: LV.serif, fontSize: 20, color: LV.text}}>{P(id).name}</div>
@@ -136,7 +170,7 @@ const Hub: React.FC<{f: number}> = ({f}) => {
           </div>
         </Piece>
       ))}
-      <Piece k={pk(4)} dx={-340} dy={260} r={-6} style={{left: 16, right: 16, top: 594, ...panel, padding: '4px 14px'}}>
+      <Piece k={pk(4)} layer={4} ex={ex} style={{left: 16, right: 16, top: 594, ...panel, padding: '4px 14px'}}>
         {SPEC_ROWS('taj-mahal')
           .slice(1, 3)
           .map(([ic, a, b], i) => (
@@ -148,7 +182,7 @@ const Hub: React.FC<{f: number}> = ({f}) => {
             </div>
           ))}
       </Piece>
-      <Piece k={pk(5)} dx={340} dy={300} r={8} style={{left: 16, right: 16, top: 698, ...panel, padding: '11px 14px', display: 'flex', flexDirection: 'column', gap: 7, fontSize: 13, color: LV.text}}>
+      <Piece k={pk(5)} layer={5} ex={ex} style={{left: 16, right: 16, top: 698, ...panel, padding: '11px 14px', display: 'flex', flexDirection: 'column', gap: 7, fontSize: 13, color: LV.text}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 8}}>
           <SI name="clock" size={15} color={LV.sand} /> Seg a Sex · 8h às 18h
         </div>
@@ -156,7 +190,7 @@ const Hub: React.FC<{f: number}> = ({f}) => {
           <SI name="pin" size={15} color={LV.sand} /> {CLIENT.city.replace('Showroom · ', '')}
         </div>
       </Piece>
-      <Piece k={pk(6)} dx={0} dy={420} r={0} style={{left: 16, right: 16, top: 790, height: 50, borderRadius: 14, background: '#1FAF57', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 9, fontSize: 15.5, fontWeight: 700, color: '#fff'}}>
+      <Piece k={pk(6)} layer={6} ex={ex} style={{left: 16, right: 16, top: 790, height: 50, borderRadius: 14, background: '#1FAF57', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 9, fontSize: 15.5, fontWeight: 700, color: '#fff'}}>
         <WaGlyph size={19} /> Falar pelo WhatsApp
       </Piece>
     </>
@@ -165,22 +199,17 @@ const Hub: React.FC<{f: number}> = ({f}) => {
 
 export const E_Catalog: React.FC<{from: number}> = ({from}) => {
   const f = useCurrentFrame() + from;
-  // ── 10 IMAGENS: mosaic → full frame → macro
-  const drift = (f - IM) * 0.9;
-  const EXP = IM + 30;
-  const expand = prog(f, EXP, EXP + 46, EASE.inOut);
-  const macro = prog(f, EXP + 40, CAT - 6, EASE.inOut);
-  const src = cellRect(1, 1, drift);
+  // ── 10 IMAGENS: a cover-flow of large real photographs that glides and
+  // settles on the first material, which then shrinks into its catalogue card
+  const galPos = lerp(0.4, GAL_HERO, EASE.inOut(prog(f, IM, CAT - 26, EASE.linear)));
+  const galIn = prog(f, IM - 6, IM + 30, EASE.out);
   const shrink = prog(f, CAT - 8, CAT + 46, EASE.inOut);
-  // card slot 0 of the mobile catalogue (photo area), in frame px
   const g = catalogGeo('mobile', 386);
   const card = {x: SX + g.left * S, y: SY + (g.top + TOP) * S, w: g.cw * S, h: (g.ch - 96 * 0.74) * S};
-  const full = {x: 0, y: 0, w: 1080, h: 1920};
-  const lerpR = (a: typeof full, b: typeof full, t: number) => ({x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t), w: lerp(a.w, b.w, t), h: lerp(a.h, b.h, t)});
-  const photoR = shrink > 0 ? lerpR(full, card, shrink) : lerpR(src, full, expand);
-  const zoom = lerp(1, 1.9, macro) * (1 - shrink) + shrink;
-  const heroOn = f < CAT + 50;
-  const mosaicOn = expand < 1;
+  const lerpR = (a: typeof card, b: typeof card, t: number) => ({x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t), w: lerp(a.w, b.w, t), h: lerp(a.h, b.h, t)});
+  const heroFrom = {x: 540 - GAL_W / 2, y: GAL_CY - GAL_H / 2, w: GAL_W, h: GAL_H};
+  const photoR = lerpR(heroFrom, card, shrink);
+  const heroOn = shrink > 0 && f < CAT + 50;
 
   // ── screen visibility & content phases
   const screenK = prog(f, CAT + 20, CAT + 44, EASE.out);
@@ -191,9 +220,9 @@ export const E_Catalog: React.FC<{from: number}> = ({from}) => {
   const pick = prog(f, PICK, PICK + 14);
   // zoom-blur transition: the camera pushes into the picked card, the catalogue
   // defocuses until it vanishes, then the product page resolves out of the blur
-  const dive = prog(f, PICK + 12, PICK + 46, EASE.in);
-  const catGone = prog(f, PICK + 30, PICK + 46, EASE.in);
-  const open = prog(f, PICK + 40, PICK + 66, EASE.out);
+  const dive = prog(f, PICK + 10, PICK + 64, EASE.inOut);
+  const catGone = prog(f, PICK + 24, PICK + 64, EASE.inOut);
+  const open = prog(f, PICK + 28, PICK + 70, EASE.out);
   const fIds = idsFor(0, FILTERS_ON);
   const pi = Math.max(0, fIds.indexOf('taj-mahal'));
   const diveX = g.left + (pi % g.cols) * (g.cw + g.gap) + g.cw / 2;
@@ -207,7 +236,9 @@ export const E_Catalog: React.FC<{from: number}> = ({from}) => {
   const infoHi = infoKeys.reduce((acc, k) => (COMPANY_SECTIONS[k] - infoY < 420 ? k : acc), 'historia' as CompanyKey);
   const toHub = prog(f, TUDO - 8, TUDO + 20, EASE.inOut);
   const device = prog(f, BUILT, BUILT + 40, EASE.inOut);
-  const hubBg = prog(f, TUDO + 80, TUDO + 130);
+  const hubBg = prog(f, TUDO - 4, TUDO + 24);
+  // exploded view: tilt + layer separation while the pieces arrive, then it closes
+  const ex = prog(f, TUDO - 6, TUDO + 34, EASE.inOut) * (1 - prog(f, TUDO + 88, TUDO + 134, EASE.inOut));
 
   // zoom of the whole screen toward the spec table (rows ≈ y 540..800 of the page)
   const zS = lerp(1, 1.62, specZoom);
@@ -228,19 +259,8 @@ export const E_Catalog: React.FC<{from: number}> = ({from}) => {
   return (
     <AbsoluteFill style={{background: '#08090b'}}>
       <AbsoluteFill style={{background: 'radial-gradient(ellipse 80% 55% at 50% 58%, rgba(201,166,107,0.09), transparent 70%)'}} />
-      {/* 10 — gallery mosaic */}
-      {mosaicOn && f < CAT ? (
-        <AbsoluteFill style={{opacity: 1 - expand * 0.9}}>
-          {COLS.map((col, c) =>
-            col.map((id, r) => {
-              if (c === 1 && r === 1) return null;
-              const R = cellRect(c, r, drift);
-              const k = prog(f, IM + (c + r) * 3, IM + 24 + (c + r) * 3, EASE.out);
-              return <Photo key={id} id={id} style={{position: 'absolute', left: R.x, top: R.y, width: R.w, height: R.h, borderRadius: 14, opacity: k, transform: `scale(${0.96 + 0.04 * k})`}} sheen={0.35} />;
-            }),
-          )}
-        </AbsoluteFill>
-      ) : null}
+      {/* 10 — gallery cover-flow */}
+      {f >= IM - 6 && f < CAT + 40 ? <Gallery f={f} pos={galPos} k={galIn} out={shrink > 0 ? prog(f, CAT - 8, CAT + 20) : 0} /> : null}
       {/* the screen */}
       {screenK > 0 && f < END + 30 ? (
         <div
@@ -250,8 +270,9 @@ export const E_Catalog: React.FC<{from: number}> = ({from}) => {
             top: SY,
             width: SW,
             height: SH,
-            transform: `translateY(${zY}px) scale(${screenScale})`,
+            transform: `perspective(2600px) translateX(${-ex * 10}px) translateY(${zY + ex * 30}px) scale(${screenScale * (1 - ex * 0.12)}) rotateX(${ex * 38}deg) rotateZ(${-ex * 20}deg)`,
             transformOrigin: '50% 40%',
+            transformStyle: 'preserve-3d',
           }}
         >
           <div
@@ -262,18 +283,18 @@ export const E_Catalog: React.FC<{from: number}> = ({from}) => {
               overflow: 'hidden',
               opacity: screenK,
               background: LV.bg,
-              boxShadow: `0 60px 120px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.08), 0 0 0 ${16 * device}px #1d1e21, 0 0 0 ${17.5 * device}px #5a5c61`,
+              boxShadow: `0 60px 120px rgba(0,0,0,0.6), 0 0 0 ${1 + ex * 2}px rgba(201,166,107,${0.08 + ex * 0.5}), 0 0 ${ex * 90}px rgba(201,166,107,${ex * 0.18}), 0 0 0 ${16 * device}px #1d1e21, 0 0 0 ${17.5 * device}px #5a5c61`,
             }}
           >
             <div style={{width: 386, height: 864, transform: `scale(${S})`, transformOrigin: '0 0', position: 'relative'}}>
               {/* catalogue → product page → company page → hub */}
               {catGone < 1 && toInfo < 1 ? (
-                <div style={{position: 'absolute', inset: 0, transformOrigin: `${diveX}px ${diveY}px`, transform: `scale(${1 + dive * 2.6})`, filter: dive > 0 ? `blur(${dive * 22}px)` : undefined, opacity: 1 - catGone}}>
+                <div style={{position: 'absolute', inset: 0, transformOrigin: `${diveX}px ${diveY}px`, transform: `scale(${1 + dive * 2.2})`, filter: dive > 0 ? `blur(${dive * 20}px) brightness(${1 + dive * 0.4})` : undefined, opacity: 1 - catGone}}>
                   {catalog}
                 </div>
               ) : null}
               {pageOn && toHub < 1 ? (
-                <div style={{position: 'absolute', inset: 0, opacity: open, filter: open < 1 ? `blur(${(1 - open) * 14}px)` : undefined, transform: `translateX(${-toInfo * 386}px) scale(${lerp(1.06, 1, open)})`}}>
+                <div style={{position: 'absolute', inset: 0, opacity: open, filter: open < 1 ? `blur(${(1 - open) * 18}px) brightness(${1 + (1 - open) * 0.35})` : undefined, transform: `translateX(${-toInfo * 386}px) scale(${lerp(1.1, 1, open)})`}}>
                   <ProductPage id="taj-mahal" H={864} topInset={TOP} reveal={prog(f, PICK + 26, PICK + 80, EASE.linear)} gallery={0} hi={specHi} hiK={prog(f, PICK + 110, PICK + 124)} />
                 </div>
               ) : null}
@@ -302,22 +323,15 @@ export const E_Catalog: React.FC<{from: number}> = ({from}) => {
           </div>
           {/* hub pieces fly in from outside the screen (not clipped) */}
           {toHub > 0 ? (
-            <div style={{position: 'absolute', left: 0, top: 0, width: 386, height: 864, transform: `scale(${S})`, transformOrigin: '0 0'}}>
-              <Hub f={f} />
+            <div style={{position: 'absolute', left: 0, top: 0, width: 386, height: 864, transform: `scale(${S})`, transformOrigin: '0 0', transformStyle: 'preserve-3d'}}>
+              <Hub f={f} ex={ex} />
             </div>
           ) : null}
         </div>
       ) : null}
-      {/* 10/11 — the hero photo: cell → full frame → macro → card */}
-      {heroOn && f >= IM ? (
-        <Photo
-          id="calacatta-oro-macro"
-          zoom={zoom}
-          panX={lerp(0, -9, macro) * (1 - shrink)}
-          panY={lerp(0, 7, macro) * (1 - shrink)}
-          sheen={0.25}
-          style={{position: 'absolute', left: photoR.x, top: photoR.y, width: photoR.w, height: photoR.h, borderRadius: lerp(14, 0, expand) + shrink * 10, opacity: 1 - prog(f, CAT + 34, CAT + 50)}}
-        />
+      {/* 10/11 — the settled photo shrinks into the first catalogue card */}
+      {heroOn ? (
+        <Photo id="calacatta-oro" zoom={lerp(1.14, 1, shrink)} sheen={0.3} style={{position: 'absolute', left: photoR.x, top: photoR.y, width: photoR.w, height: photoR.h, borderRadius: lerp(28, 12, shrink), opacity: 1 - prog(f, CAT + 34, CAT + 50), boxShadow: `0 ${50 * (1 - shrink)}px 110px rgba(0,0,0,${0.65 * (1 - shrink)})`}} />
       ) : null}
       {/* filter sheet over the screen */}
       {sheet > 0 ? (

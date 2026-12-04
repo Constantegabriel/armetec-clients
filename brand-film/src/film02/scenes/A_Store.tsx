@@ -29,7 +29,7 @@ const CLOSED = b2('a_closed');
 const DARK = b2('a_dark');
 const END = sceneEnd2('s02-fechar');
 
-export const CLOCK_POS: [number, number, number] = [720, -430, 70];
+export const CLOCK_POS: [number, number, number] = [720, -330, 70];
 
 /** Clock time (minutes since midnight) at a frame. */
 export const storeMinutes = (f: number) => {

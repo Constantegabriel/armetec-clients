@@ -68,12 +68,13 @@ export const B_Night: React.FC<{from: number}> = ({from}) => {
   const through = prog(f, THROUGH, THROUGH + 30, EASE.in);
   // zoom-blur exit: the camera keeps pushing into the phone while the image
   // defocuses until nothing is left (then the next scene emerges from the dark)
-  const blurOut = prog(f, THROUGH - 8, THROUGH + 26, EASE.in);
+  const blurOut = prog(f, THROUGH - 14, THROUGH + 40, EASE.inOut);
+  const fadeOut = prog(f, THROUGH + 6, THROUGH + 52, EASE.inOut);
   return (
     <AbsoluteFill style={{background: '#030304'}}>
       {/* the screen's own light on the darkness */}
       <AbsoluteFill style={{background: `radial-gradient(ellipse 50% 32% at 50% 50%, rgba(120,140,255,${0.16 * glow * (1 - constellation * 0.6)}), transparent 70%)`}} />
-      <div style={{position: 'absolute', inset: 0, filter: blurOut > 0 ? `blur(${blurOut * 46}px)` : undefined, opacity: 1 - prog(f, THROUGH + 10, THROUGH + 28, EASE.in)}}>
+      <div style={{position: 'absolute', inset: 0, filter: blurOut > 0 ? `blur(${blurOut * 40}px) brightness(${1 + blurOut * 0.45})` : undefined, transform: `scale(${1 + blurOut * 0.12})`, opacity: 1 - fadeOut * 0.85}}>
       <CssWorld cam={cam}>
         {OTHERS.map((o, i) => {
           const k = clamp((constellation * 60 - o.delay * 0.3) / 30);
@@ -95,7 +96,7 @@ export const B_Night: React.FC<{from: number}> = ({from}) => {
       </CssWorld>
       </div>
       {/* fly-through: the glass fills the frame and dissolves into the dark */}
-      <AbsoluteFill style={{background: '#0f1013', opacity: through * through}} />
+      <AbsoluteFill style={{background: '#0f1013', opacity: through * through * 0.4}} />
       <Title f={f} at={TITLE} out={THROUGH - 46} anchor="center" scrim={1.1} lines={[eyebrow('SEUS CLIENTES', 40), {...keyline('CONTINUAM', 118), delay: 10}, {...keyline('PROCURANDO.', 118, COLORS.accentSoft), delay: 18}]} />
     </AbsoluteFill>
   );
@@ -132,9 +133,11 @@ export const B_Tunnel: React.FC<{from: number}> = ({from}) => {
   const clock = f < T2 ? '22:47' : f < T3 ? '23:18' : '00:32';
   const tick = (at: number) => Math.exp(-Math.max(0, f - at) / 10) * (f >= at ? 1 : 0);
   const flash = Math.max(tick(T2), tick(T3));
-  const enter = prog(f, from, from + 24, EASE.out);
+  const enter = prog(f, from, from + 44, EASE.out);
+  const unfocus = 1 - prog(f, from, from + 56, EASE.out);
   return (
-    <AbsoluteFill style={{background: '#08090b'}}>
+    <AbsoluteFill style={{background: '#08090b', opacity: enter}}>
+      <div style={{position: 'absolute', inset: 0, filter: unfocus > 0.005 ? `blur(${unfocus * 30}px) brightness(${1 + unfocus * 0.35})` : undefined, transform: `scale(${1 + unfocus * 0.08})`}}>
       <AbsoluteFill style={{background: 'radial-gradient(ellipse 80% 60% at 50% 45%, rgba(81,112,255,0.10), transparent 70%)'}} />
       <CssWorld cam={cam}>
         {/* stop 1 — a company site */}
@@ -180,7 +183,7 @@ export const B_Tunnel: React.FC<{from: number}> = ({from}) => {
           </Plane>
         ))}
       </CssWorld>
-      <AbsoluteFill style={{background: '#0f1013', opacity: 1 - enter}} />
+      </div>
       {/* discreet night clock */}
       <AbsoluteFill style={{alignItems: 'center', paddingTop: 300}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 14, padding: '12px 22px', borderRadius: 99, background: 'rgba(8,9,11,0.7)', boxShadow: `inset 0 0 0 1px rgba(255,255,255,${0.1 + flash * 0.3})`, opacity: prog(f, from + 20, from + 50) * (1 - prog(f, COMPARE - 30, COMPARE))}}>
