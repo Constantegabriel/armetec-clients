@@ -139,9 +139,9 @@ export const FragPdf: React.FC<{name: string; pages: number}> = ({name, pages}) 
 export const FragSheet: React.FC<{name: string}> = ({name}) => {
   const cols = ['Modelo', 'Medida', 'Esp.', 'Obs.'];
   const rows = [
-    ['Calacatta', '320×190', '2', 'ver foto'],
+    ['Carrara', '300×180', '2', 'ver foto'],
     ['Taj Mahal', '330×200', '3', ''],
-    ['Itaúnas', '300×190', '2', 'consultar'],
+    ['Andorinha', '300×190', '2', 'consultar'],
     ['', '', '', ''],
     ['Nero', '300×180', '2', '?'],
   ];

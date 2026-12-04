@@ -65,7 +65,7 @@ const Reveal: React.FC<{k?: number; children: React.ReactNode; style?: React.CSS
 
 export type SiteReveal = Partial<Record<SectionKey, number>>;
 
-const RIBBON = ['Calacatta Oro', 'Taj Mahal', 'Nero Marquina', 'Azul Macaúbas', 'Verde Alpi', 'Branco Itaúnas', 'Preto São Gabriel', 'Travertino Romano'];
+const RIBBON = ['Branco Carrara', 'Taj Mahal', 'Nero Marquina', 'Super White', 'Verde Guatemala', 'Cinza Andorinha', 'Rosa Iracema', 'Travertino Romano'];
 
 const STEPS: Array<[string, string, string]> = [
   ['01', 'Escolha da chapa', 'No showroom, você vê a chapa inteira e marca o veio que vai para a bancada.'],
@@ -76,7 +76,7 @@ const STEPS: Array<[string, string, string]> = [
 
 const PROJECTS: Array<{id: SceneId; title: string; mat: string; area: string}> = [
   {id: 'bathroom-nero', title: 'Lavabo escuro', mat: 'Nero Marquina · polido', area: 'gridRow: span 2'},
-  {id: 'kitchen-calacatta', title: 'Cozinha com ilha', mat: 'Calacatta Oro · 3 cm', area: ''},
+  {id: 'kitchen-calacatta', title: 'Cozinha com ilha', mat: 'Branco Carrara · 3 cm', area: ''},
   {id: 'kitchen-walnut', title: 'Nicho de cozinha', mat: 'Taj Mahal · levigado', area: ''},
   {id: 'samples', title: 'Seleção de amostras', mat: 'Atendimento no showroom', area: ''},
 ];
@@ -115,7 +115,7 @@ export const ClientSite: React.FC<{reveal?: SiteReveal; t?: number; heroZoom?: n
           <Photo id="calacatta-oro" style={{width: 44, height: 44, borderRadius: 44}} sheen={0.3} />
           <div>
             <div style={{fontSize: 11, letterSpacing: '0.24em', color: LV.sand, fontWeight: 600}}>NA FOTO</div>
-            <div style={{fontFamily: LV.serif, fontSize: 22, marginTop: 2}}>Calacatta Oro · polido 3 cm</div>
+            <div style={{fontFamily: LV.serif, fontSize: 22, marginTop: 2}}>Branco Carrara · polido 3 cm</div>
           </div>
           <SI name="arrow" size={18} color={LV.sandSoft} />
         </Reveal>

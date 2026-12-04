@@ -86,7 +86,7 @@ const FilterSheet: React.FC<{f: number; k: number}> = ({f, k}) => (
         </div>
       </div>
     ))}
-    <div style={{position: 'absolute', left: 20, right: 20, bottom: 26, height: 52, borderRadius: 14, background: LV.sand, color: LV.bg, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: 16}}>Ver 4 materiais</div>
+    <div style={{position: 'absolute', left: 20, right: 20, bottom: 26, height: 52, borderRadius: 14, background: LV.sand, color: LV.bg, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: 16}}>Ver {idsFor(0, FILTERS_ON).length} materiais</div>
   </div>
 );
 
@@ -189,7 +189,15 @@ export const E_Catalog: React.FC<{from: number}> = ({from}) => {
   const filt = prog(f, FILTER + 66, FILTER + 106, EASE.linear);
   const PICK = FILTER + 108;
   const pick = prog(f, PICK, PICK + 14);
-  const open = prog(f, PICK + 18, PICK + 50, EASE.inOut);
+  // zoom-blur transition: the camera pushes into the picked card, the catalogue
+  // defocuses until it vanishes, then the product page resolves out of the blur
+  const dive = prog(f, PICK + 12, PICK + 46, EASE.in);
+  const catGone = prog(f, PICK + 30, PICK + 46, EASE.in);
+  const open = prog(f, PICK + 40, PICK + 66, EASE.out);
+  const fIds = idsFor(0, FILTERS_ON);
+  const pi = Math.max(0, fIds.indexOf('taj-mahal'));
+  const diveX = g.left + (pi % g.cols) * (g.cw + g.gap) + g.cw / 2;
+  const diveY = g.top + TOP + Math.floor(pi / g.cols) * (g.ch + g.gap) + g.ch * 0.4;
   const specZoom = prog(f, PICK + 70, PICK + 120, EASE.inOut) * (1 - prog(f, INFO - 30, INFO + 6, EASE.inOut));
   const specHi = Math.floor(clamp((f - (PICK + 110)) / 26, 0, 4.99));
   const toInfo = prog(f, INFO - 10, INFO + 26, EASE.inOut);
@@ -259,9 +267,13 @@ export const E_Catalog: React.FC<{from: number}> = ({from}) => {
           >
             <div style={{width: 386, height: 864, transform: `scale(${S})`, transformOrigin: '0 0', position: 'relative'}}>
               {/* catalogue → product page → company page → hub */}
-              {open < 1 && toInfo < 1 ? <div style={{position: 'absolute', inset: 0}}>{catalog}</div> : null}
+              {catGone < 1 && toInfo < 1 ? (
+                <div style={{position: 'absolute', inset: 0, transformOrigin: `${diveX}px ${diveY}px`, transform: `scale(${1 + dive * 2.6})`, filter: dive > 0 ? `blur(${dive * 22}px)` : undefined, opacity: 1 - catGone}}>
+                  {catalog}
+                </div>
+              ) : null}
               {pageOn && toHub < 1 ? (
-                <div style={{position: 'absolute', inset: 0, opacity: clamp(open * 1.5), transform: `translateX(${-toInfo * 386}px) scale(${lerp(0.9, 1, open)})`}}>
+                <div style={{position: 'absolute', inset: 0, opacity: open, filter: open < 1 ? `blur(${(1 - open) * 14}px)` : undefined, transform: `translateX(${-toInfo * 386}px) scale(${lerp(1.06, 1, open)})`}}>
                   <ProductPage id="taj-mahal" H={864} topInset={TOP} reveal={prog(f, PICK + 26, PICK + 80, EASE.linear)} gallery={0} hi={specHi} hiK={prog(f, PICK + 110, PICK + 124)} />
                 </div>
               ) : null}

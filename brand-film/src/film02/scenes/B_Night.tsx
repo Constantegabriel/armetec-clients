@@ -66,10 +66,14 @@ export const B_Night: React.FC<{from: number}> = ({from}) => {
     <NightLock time="22:47" />
   );
   const through = prog(f, THROUGH, THROUGH + 30, EASE.in);
+  // zoom-blur exit: the camera keeps pushing into the phone while the image
+  // defocuses until nothing is left (then the next scene emerges from the dark)
+  const blurOut = prog(f, THROUGH - 8, THROUGH + 26, EASE.in);
   return (
     <AbsoluteFill style={{background: '#030304'}}>
       {/* the screen's own light on the darkness */}
       <AbsoluteFill style={{background: `radial-gradient(ellipse 50% 32% at 50% 50%, rgba(120,140,255,${0.16 * glow * (1 - constellation * 0.6)}), transparent 70%)`}} />
+      <div style={{position: 'absolute', inset: 0, filter: blurOut > 0 ? `blur(${blurOut * 46}px)` : undefined, opacity: 1 - prog(f, THROUGH + 10, THROUGH + 28, EASE.in)}}>
       <CssWorld cam={cam}>
         {OTHERS.map((o, i) => {
           const k = clamp((constellation * 60 - o.delay * 0.3) / 30);
@@ -89,8 +93,9 @@ export const B_Night: React.FC<{from: number}> = ({from}) => {
         </Plane>
         <Phone x={0} y={0} z={0} ry={lerp(-14, 0, prog(f, PHONE_IN, TYPE))} rx={lerp(8, 0, prog(f, PHONE_IN, TYPE))} lit={0.25 + 0.75 * glow} light={glow} screen={mainScreen} />
       </CssWorld>
-      {/* fly-through: the glass fills the frame and opens into the digital space */}
-      <AbsoluteFill style={{background: '#0f1013', opacity: through}} />
+      </div>
+      {/* fly-through: the glass fills the frame and dissolves into the dark */}
+      <AbsoluteFill style={{background: '#0f1013', opacity: through * through}} />
       <Title f={f} at={TITLE} out={THROUGH - 46} anchor="center" scrim={1.1} lines={[eyebrow('SEUS CLIENTES', 40), {...keyline('CONTINUAM', 118), delay: 10}, {...keyline('PROCURANDO.', 118, COLORS.accentSoft), delay: 18}]} />
     </AbsoluteFill>
   );
