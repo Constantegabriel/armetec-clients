@@ -3,7 +3,7 @@ import {StatusBar, WA} from '../../interfaces/PhoneScreens';
 import {CLIENT, P} from '../data';
 import {clamp} from '../../utils/math';
 import {EASE} from '../../utils/easing';
-import {LV, LavraMark, Photo, SI} from './atoms';
+import {LV, ClientLogo, ClientMark, Photo, SI} from './atoms';
 
 /**
  * WhatsApp-style chat (dark), drawn from scratch for the film. Messages appear
@@ -77,13 +77,12 @@ const Bubble: React.FC<{m: Msg; k: number}> = ({m, k}) => {
             <Photo id="calacatta-oro" wide style={{position: 'absolute', inset: 0}} sheen={0.2} />
             <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(14,13,11,0.85), rgba(14,13,11,0.2))'}} />
             <div style={{position: 'absolute', left: 14, top: 26, display: 'flex', alignItems: 'center', gap: 8}}>
-              <LavraMark size={26} />
-              <div style={{fontFamily: LV.serif, fontSize: 24, color: LV.text, letterSpacing: '0.12em', fontWeight: 600}}>LAVRA</div>
+              <ClientLogo size={17} />
             </div>
-            <div style={{position: 'absolute', left: 14, top: 70, fontSize: 12, color: LV.sandSoft, letterSpacing: '0.18em'}}>CATÁLOGO DIGITAL</div>
+            <div style={{position: 'absolute', left: 14, top: 84, fontSize: 12, color: LV.sandSoft, letterSpacing: '0.18em'}}>CATÁLOGO DIGITAL</div>
           </div>
           <div style={{padding: '8px 10px 10px'}}>
-            <div style={{fontWeight: 600, fontSize: 14.5}}>Catálogo Lavra · Pedras naturais</div>
+            <div style={{fontWeight: 600, fontSize: 14.5}}>Catálogo · Marmoraria Florianópolis</div>
             <div style={{fontSize: 12.5, color: WA.meta, marginTop: 2}}>{CLIENT.domain}</div>
           </div>
         </div>
@@ -125,12 +124,12 @@ export const ChatScreen: React.FC<{
   title?: string;
   subtitle?: string;
   clock?: string;
-  avatar?: 'lavra' | 'client';
+  avatar?: 'brand' | 'client';
   draft?: string;
   draftK?: number;
   sendPress?: number;
   scrollExtra?: number;
-}> = ({f, msgs, W = 386, H = 864, title = CLIENT.full, subtitle = 'Conta comercial', clock = '22:52', avatar = 'lavra', draft = '', draftK = 0, sendPress = 0, scrollExtra = 0}) => {
+}> = ({f, msgs, W = 386, H = 864, title = CLIENT.full, subtitle = 'Conta comercial', clock = '22:52', avatar = 'brand', draft = '', draftK = 0, sendPress = 0, scrollExtra = 0}) => {
   const top = 112;
   const bottom = 74;
   const vis = msgs.filter((m) => f >= m.at - 2);
@@ -171,8 +170,8 @@ export const ChatScreen: React.FC<{
           <svg width={14} height={22} viewBox="0 0 14 22">
             <path d="M11 2 3 11l8 9" stroke="#E9EDEF" strokeWidth={2.4} fill="none" strokeLinecap="round" />
           </svg>
-          <div style={{width: 40, height: 40, borderRadius: 40, background: avatar === 'lavra' ? '#1C1A16' : '#5b6b7a', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: avatar === 'lavra' ? `inset 0 0 0 1px ${LV.line}` : undefined}}>
-            {avatar === 'lavra' ? <LavraMark size={24} /> : <span style={{color: '#fff', fontWeight: 700, fontSize: 15}}>MC</span>}
+          <div style={{width: 40, height: 40, borderRadius: 40, background: avatar === 'brand' ? '#1C1A16' : '#5b6b7a', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: avatar === 'brand' ? `inset 0 0 0 1px ${LV.line}` : undefined}}>
+            {avatar === 'brand' ? <ClientMark size={24} /> : <span style={{color: '#fff', fontWeight: 700, fontSize: 15}}>MC</span>}
           </div>
           <div style={{flex: 1, minWidth: 0}}>
             <div style={{color: WA.text, fontWeight: 600, fontSize: 16.5, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'}}>{title}</div>

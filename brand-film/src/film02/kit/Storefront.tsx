@@ -2,7 +2,7 @@ import React from 'react';
 import {Group, Plane} from '../../components/CssWorld';
 import {clamp, lerp} from '../../utils/math';
 import {CLIENT} from '../data';
-import {LV, LavraMark, Photo} from './atoms';
+import {LV, ClientMark, Photo} from './atoms';
 
 /**
  * The physical showroom, built as a real volume in CSS camera space: stone
@@ -50,8 +50,8 @@ export const WallClock: React.FC<{min: number; size: number; glow?: number; digi
           const r1 = big ? 70 : 80;
           return <line key={i} x1={100 + Math.sin(a) * r1} y1={100 - Math.cos(a) * r1} x2={100 + Math.sin(a) * 86} y2={100 - Math.cos(a) * 86} stroke={big ? '#efe9de' : '#6b675f'} strokeWidth={big ? 3.2 : 1.1} strokeLinecap="round" />;
         })}
-        <text x="100" y="64" textAnchor="middle" fontFamily="'Cormorant Garamond', serif" fontSize="13" letterSpacing="3" fill="#c9a66b">
-          LAVRA
+        <text x="100" y="64" textAnchor="middle" fontFamily="'Cormorant Garamond', serif" fontSize="10.5" letterSpacing="1.6" fill="#c9a66b">
+          FLORIANÓPOLIS
         </text>
         <g transform={`rotate(${hA} 100 100)`}>
           <path d="M97 112 L98.5 50 L101.5 50 L103 112 Z" fill="#efe9de" />
@@ -130,13 +130,16 @@ export const Storefront: React.FC<{min: number; lights: number; open: number; cl
       <Plane x={-120} y={-760} z={6} w={1200} h={200} sharp>
         <div style={{width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 30}}>
           <div style={{filter: `drop-shadow(0 0 ${26 * lights}px rgba(226,205,164,${0.8 * lights}))`}}>
-            <LavraMark size={120} color={lights > 0.05 ? `rgba(226,205,164,${0.35 + 0.65 * lights})` : '#3a352c'} />
+            <ClientMark size={132} color={lights > 0.05 ? `rgba(226,205,164,${0.35 + 0.65 * lights})` : '#3a352c'} />
           </div>
-          <div style={{fontFamily: LV.serif, fontWeight: 600, fontSize: 128, letterSpacing: '0.22em', color: `rgba(${Math.round(lerp(70, 243, lights))},${Math.round(lerp(64, 236, lights))},${Math.round(lerp(56, 220, lights))},1)`, textShadow: lights > 0.05 ? `0 0 ${40 * lights}px rgba(226,205,164,${0.6 * lights})` : undefined}}>LAVRA</div>
+          <div style={{display: 'flex', flexDirection: 'column', lineHeight: 1}}>
+            <div style={{fontFamily: LV.sans, fontWeight: 600, fontSize: 34, letterSpacing: '0.62em', color: `rgba(201,166,107,${0.35 + 0.6 * lights})`, marginBottom: 8}}>MARMORARIA</div>
+            <div style={{fontFamily: LV.serif, fontWeight: 600, fontSize: 112, letterSpacing: '0.01em', whiteSpace: 'nowrap', color: `rgba(${Math.round(lerp(70, 243, lights))},${Math.round(lerp(64, 236, lights))},${Math.round(lerp(56, 220, lights))},1)`, textShadow: lights > 0.05 ? `0 0 ${40 * lights}px rgba(226,205,164,${0.6 * lights})` : undefined}}>Florianópolis</div>
+          </div>
         </div>
       </Plane>
       <Plane x={-120} y={-650} z={6} w={900} h={50} sharp>
-        <div style={{width: '100%', textAlign: 'center', fontFamily: LV.sans, fontSize: 30, letterSpacing: '0.5em', color: `rgba(201,166,107,${0.35 + 0.6 * lights})`}}>PEDRAS NATURAIS</div>
+        <div style={{width: '100%', textAlign: 'center', fontFamily: LV.sans, fontSize: 24, letterSpacing: '0.36em', color: `rgba(201,166,107,${0.35 + 0.6 * lights})`}}>MÁRMORES · GRANITOS · QUARTZITOS</div>
       </Plane>
       {/* shop window — deep box */}
       <Group x={-420} y={60} z={0}>

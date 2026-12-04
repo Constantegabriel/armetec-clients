@@ -1,10 +1,10 @@
 import React from 'react';
-import {Img} from 'remotion';
+import {Img, staticFile} from 'remotion';
 import {FONTS} from '../../config/theme';
 import {img} from '../data';
 
 /**
- * Design tokens of the conceptual client site ("Lavra Pedras Naturais"):
+ * Design tokens of the conceptual client site ("Marmoraria Florianópolis"):
  * warm charcoal, stone-white type, sand accent, a high-contrast serif for
  * headlines — the language of premium architecture & materials brands.
  */
@@ -94,18 +94,26 @@ export const WaGlyph: React.FC<{size: number; color?: string}> = ({size, color =
   </svg>
 );
 
-/** Conceptual brand mark of the fictional client: a cut stone (two facets). */
-export const LavraMark: React.FC<{size: number; color?: string}> = ({size, color = LV.sand}) => (
+/**
+ * Conceptual brand mark of the fictional client: a polished slab (square) cut
+ * by a single vein — reads as marble at 20 px and as a sign on the facade.
+ */
+export const ClientMark: React.FC<{size: number; color?: string}> = ({size, color = LV.sand}) => (
   <svg width={size} height={size} viewBox="0 0 40 40">
-    <path d="M6 30 L17 8 L24 20 Z" fill={color} />
-    <path d="M18 30 L26 14 L34 30 Z" fill={color} opacity={0.55} />
+    <rect x="3" y="3" width="34" height="34" rx="2" fill="none" stroke={color} strokeWidth="2.4" />
+    <path d="M3 27 C 11 25, 13 18, 20 17 S 30 10, 37 7" fill="none" stroke={color} strokeWidth="2.4" strokeLinecap="round" />
+    <path d="M14 21 C 16 26, 22 28, 26 37" fill="none" stroke={color} strokeWidth="1.3" opacity={0.7} />
   </svg>
 );
 
-export const LavraLogo: React.FC<{size?: number; color?: string}> = ({size = 22, color = LV.text}) => (
-  <div style={{display: 'flex', alignItems: 'center', gap: size * 0.45}}>
-    <LavraMark size={size * 1.35} />
-    <div style={{fontFamily: LV.serif, fontSize: size * 1.25, fontWeight: 600, letterSpacing: '0.18em', color, lineHeight: 1}}>LAVRA</div>
+/** Wordmark: MARMORARIA (spaced sans) over Florianópolis (serif). */
+export const ClientLogo: React.FC<{size?: number; color?: string; mark?: boolean}> = ({size = 22, color = LV.text, mark = true}) => (
+  <div style={{display: 'flex', alignItems: 'center', gap: size * 0.55}}>
+    {mark ? <ClientMark size={size * 1.7} /> : null}
+    <div style={{display: 'flex', flexDirection: 'column', lineHeight: 1}}>
+      <div style={{fontFamily: LV.sans, fontSize: size * 0.5, fontWeight: 600, letterSpacing: '0.46em', color: LV.sand, marginBottom: size * 0.18}}>MARMORARIA</div>
+      <div style={{fontFamily: LV.serif, fontSize: size * 1.22, fontWeight: 600, letterSpacing: '0.01em', color, whiteSpace: 'nowrap'}}>Florianópolis</div>
+    </div>
   </div>
 );
 
@@ -163,5 +171,14 @@ export const BrowserChrome: React.FC<{w: number; url: string; children: React.Re
       </div>
     </div>
     <div style={{position: 'absolute', left: 0, right: 0, top: 44 * scale, bottom: 0, overflow: 'hidden'}}>{children}</div>
+  </div>
+);
+
+/** Environment "photographs" (scripts/film02/generate-scenes.py), cover-fit with optional push. */
+export type SceneId = 'kitchen-calacatta' | 'bathroom-nero' | 'showroom' | 'samples' | 'kitchen-walnut' | 'room-limewash';
+export const SceneImg: React.FC<{id: SceneId; zoom?: number; pos?: string; style?: React.CSSProperties; children?: React.ReactNode}> = ({id, zoom = 1, pos = '50% 50%', style, children}) => (
+  <div style={{position: 'relative', overflow: 'hidden', background: '#222', ...style}}>
+    <Img src={staticFile(`film02/scenes/${id}.jpg`)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos, transform: `scale(${zoom})`, transformOrigin: pos}} />
+    {children}
   </div>
 );

@@ -12,7 +12,7 @@ import {b2, s2, sceneEnd2} from '../time';
 import {CLIENT, img} from '../data';
 import {BrowserChrome, LV, Photo, SI} from '../kit/atoms';
 import {CatalogView, idsFor} from '../kit/Catalog';
-import {LavraSite, SECTIONS} from '../kit/LavraSite';
+import {ClientSite, SECTIONS} from '../kit/ClientSite';
 import {SEGMENTS, SegmentHome} from '../kit/Segments';
 import {RESULTS} from '../kit/Search';
 
@@ -121,7 +121,7 @@ const PresenteWord: React.FC<{f: number}> = ({f}) => {
 
 export const D_Presente: React.FC<{from: number}> = ({from}) => {
   const f = useCurrentFrame() + from;
-  // 3D world: Lavra window at origin; segment windows on a 2×3 grid
+  // 3D world: client window at origin; segment windows on a 2×3 grid
   const slot = (i: number): [number, number] => [((i % 2) - 0.5) * GRID.dx, (Math.floor(i / 2) - 1) * GRID.dy + 150];
   const toGrid = prog(f, SEGS, SEGS + 70, EASE.inOut);
   const keys: SmoothKey[] = [
@@ -136,7 +136,7 @@ export const D_Presente: React.FC<{from: number}> = ({from}) => {
   const cam = camSmooth(f, keys, 0.8);
   const worldOn = prog(f, SITE - 30, SITE - 6, EASE.inOut);
   const scroll = prog(f, SCROLL - 20, SEGS - 10, EASE.inOut) * (SECTIONS.info - 300) * (1 - prog(f, SEGS, SEGS + 60, EASE.inOut));
-  // Lavra window: 3D tilt during the scroll, then flat into its grid slot
+  // client window: 3D tilt during the scroll, then flat into its grid slot
   const tilt = prog(f, SITE + 10, SCROLL + 40, EASE.inOut) * (1 - toGrid);
   const [gx, gy] = slot(0);
   const phoneK = prog(f, PHONE_IN, PHONE_IN + 50, EASE.out) * (1 - prog(f, SEGS, SEGS + 40, EASE.inOut));
@@ -153,7 +153,7 @@ export const D_Presente: React.FC<{from: number}> = ({from}) => {
               <div style={{borderRadius: 14, overflow: 'hidden', boxShadow: '0 60px 140px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.08)'}}>
                 <BrowserChrome w={1440} h={900} url={CLIENT.domain}>
                   <div style={{transform: `translateY(${-scroll}px)`}}>
-                    <LavraSite t={f - SITE} reveal={{hero: prog(f, SITE - 20, SITE + 24), about: reveal(40), services: reveal(90), featured: reveal(140), gallery: reveal(190), info: reveal(240), cta: reveal(280)}} />
+                    <ClientSite t={f - SITE} reveal={{hero: prog(f, SITE - 20, SITE + 24), about: reveal(40), services: reveal(90), featured: reveal(140), gallery: reveal(190), info: reveal(240), cta: reveal(280)}} />
                   </div>
                 </BrowserChrome>
               </div>

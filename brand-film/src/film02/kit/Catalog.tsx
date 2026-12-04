@@ -2,7 +2,7 @@ import React from 'react';
 import {CATEGORIES, P, PRODUCTS, type Category} from '../data';
 import {clamp, lerp} from '../../utils/math';
 import {EASE} from '../../utils/easing';
-import {Btn, LV, LavraLogo, Photo, SI} from './atoms';
+import {Btn, LV, ClientLogo, Photo, SI} from './atoms';
 
 /**
  * Responsive product catalogue with real layout animation (FLIP): every card
@@ -206,7 +206,7 @@ export const CatalogView: React.FC<{
       {/* header (sticky) */}
       <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: g.top - 18 + topInset, background: `linear-gradient(180deg, ${LV.bg} 82%, rgba(14,13,11,0))`, opacity: headerReveal}}>
         <div style={{position: 'absolute', left: mode === 'mobile' ? 16 : 48, right: mode === 'mobile' ? 16 : 48, top: topInset + (mode === 'mobile' ? 12 : 26), display: 'flex', alignItems: 'center'}}>
-          <LavraLogo size={mode === 'mobile' ? 15 : 19} />
+          <ClientLogo size={mode === 'mobile' ? 15 : 19} />
           <div style={{flex: 1}} />
           {mode === 'desktop' ? (
             <div style={{display: 'flex', gap: 30, marginRight: 30, fontSize: 15, color: LV.mute}}>

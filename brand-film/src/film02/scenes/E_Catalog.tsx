@@ -8,7 +8,7 @@ import {clamp, lerp} from '../../utils/math';
 import {prog} from '../../utils/time';
 import {b2, s2, sceneEnd2} from '../time';
 import {CLIENT, P} from '../data';
-import {LV, LavraLogo, Photo, SI, WaGlyph} from '../kit/atoms';
+import {LV, ClientLogo, Photo, SI, WaGlyph} from '../kit/atoms';
 import {CatalogView, FILTER_GROUPS, catalogGeo, idsFor} from '../kit/Catalog';
 import {COMPANY_SECTIONS, CompanyHeader, CompanyPage, type CompanyKey} from '../kit/Company';
 import {ProductPage, SPEC_ROWS} from '../kit/ProductPage';
@@ -277,7 +277,7 @@ export const E_Catalog: React.FC<{from: number}> = ({from}) => {
                 <div style={{position: 'absolute', inset: 0, opacity: toHub}}>
                   <div style={{position: 'absolute', inset: 0, background: LV.bg, opacity: hubBg}} />
                   <div style={{position: 'absolute', left: 18, right: 18, top: 56, display: 'flex', alignItems: 'center', opacity: hubBg}}>
-                    <LavraLogo size={15} />
+                    <ClientLogo size={15} />
                     <div style={{flex: 1}} />
                     <SI name="menu" size={20} color={LV.text} />
                   </div>

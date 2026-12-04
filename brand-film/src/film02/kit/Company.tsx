@@ -1,7 +1,7 @@
 import React from 'react';
 import {CLIENT} from '../data';
-import {LV, LavraLogo, Photo, SI, WaGlyph, type SiteIcon} from './atoms';
-import {MapCard} from './LavraSite';
+import {LV, ClientLogo, Photo, SI, WaGlyph, type SiteIcon} from './atoms';
+import {MapCard} from './ClientSite';
 
 /**
  * "A empresa" — mobile company page (386 px wide, tall): história, serviços,
@@ -146,7 +146,7 @@ export const CompanyPage: React.FC<{hi?: CompanyKey; hiK?: number}> = ({hi, hiK 
 export const CompanyHeader: React.FC = () => (
   <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 108, background: `linear-gradient(180deg, ${LV.bg} 80%, rgba(14,13,11,0))`, zIndex: 3}}>
     <div style={{position: 'absolute', left: 18, right: 18, top: 56, display: 'flex', alignItems: 'center'}}>
-      <LavraLogo size={15} />
+      <ClientLogo size={15} />
       <div style={{flex: 1}} />
       <div style={{fontSize: 13, fontWeight: 600, color: LV.text, padding: '6px 12px', borderRadius: 99, background: 'rgba(243,239,232,0.08)'}}>A empresa</div>
     </div>

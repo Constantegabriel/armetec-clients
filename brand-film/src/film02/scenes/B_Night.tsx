@@ -11,7 +11,7 @@ import {prog} from '../../utils/time';
 import {b2} from '../time';
 import {BrowserChrome, LV, Photo} from '../kit/atoms';
 import {CatalogView, idsFor} from '../kit/Catalog';
-import {LavraSite} from '../kit/LavraSite';
+import {ClientSite} from '../kit/ClientSite';
 import {ProductPage} from '../kit/ProductPage';
 import {NightLock, SearchScreen} from '../kit/Search';
 import {CMP, COMPARE_IDS, CompareCard} from '../kit/Compare';
@@ -134,9 +134,9 @@ export const B_Tunnel: React.FC<{from: number}> = ({from}) => {
       <CssWorld cam={cam}>
         {/* stop 1 — a company site */}
         <Plane x={STOPS[0].x} y={STOPS[0].y} z={STOPS[0].z} w={1440} h={900} scale={0.62} sharp>
-          <BrowserChrome w={1440} h={900} url="lavrapedras.com.br">
+          <BrowserChrome w={1440} h={900} url="marmorariafloripa.com.br">
             <div style={{transform: `translateY(${-prog(f, T1, T2, EASE.inOut) * 300}px)`}}>
-              <LavraSite t={f - from} />
+              <ClientSite t={f - from} />
             </div>
           </BrowserChrome>
         </Plane>
@@ -164,7 +164,7 @@ export const B_Tunnel: React.FC<{from: number}> = ({from}) => {
         </Plane>
         {/* stop 3 — a catalogue page */}
         <Plane x={STOPS[2].x} y={STOPS[2].y} z={STOPS[2].z} w={1440} h={900} scale={0.62} sharp>
-          <BrowserChrome w={1440} h={900} url="lavrapedras.com.br/catalogo">
+          <BrowserChrome w={1440} h={900} url="marmorariafloripa.com.br/catalogo">
             <CatalogView mode="desktop" W={1440} H={856} from={{ids: idsFor(0), cat: 0}} scroll={prog(f, T3, T3 + 80) * 120} />
           </BrowserChrome>
         </Plane>

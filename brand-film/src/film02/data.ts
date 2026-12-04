@@ -3,14 +3,14 @@ import {staticFile} from 'remotion';
 /**
  * Film 02 — fictional catalogue used across every scene (one brand, one set of
  * products: the same object travels from search result → card → page → chat →
- * device, which keeps the film continuous). "Lavra Pedras Naturais" is a
+ * device, which keeps the film continuous). "Marmoraria Florianópolis" is a
  * conceptual brand created for the film, not a real ArmeTec client.
  */
 export const CLIENT = {
-  name: 'Lavra',
-  full: 'Lavra Pedras Naturais',
-  tagline: 'Pedras naturais e revestimentos',
-  domain: 'lavrapedras.com.br',
+  name: 'Marmoraria Florianópolis',
+  full: 'Marmoraria Florianópolis',
+  tagline: 'Mármores, granitos e quartzitos sob medida',
+  domain: 'marmorariafloripa.com.br',
   city: 'Showroom · Av. das Palmeiras, 1480',
   hours: 'Seg a Sex · 8h às 18h  ·  Sáb · 8h às 12h',
 } as const;

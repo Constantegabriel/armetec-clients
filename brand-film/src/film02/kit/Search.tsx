@@ -18,9 +18,9 @@ export const NightLock: React.FC<{time: string; date?: string; k?: number}> = ({
   </div>
 );
 
-export type Result = {kind: 'lavra' | 'site' | 'guide' | 'catalog'; title: string; url: string; text: string; img?: string};
+export type Result = {kind: 'client' | 'site' | 'guide' | 'catalog'; title: string; url: string; text: string; img?: string};
 export const RESULTS: Result[] = [
-  {kind: 'lavra', title: 'Revestimentos e pedras para cozinha | Lavra', url: CLIENT.domain, text: 'Catálogo com mármores, quartzitos e porcelanatos para bancadas e paredes.', img: 'calacatta-oro'},
+  {kind: 'client', title: 'Revestimentos e pedras para cozinha | Marmoraria Florianópolis', url: CLIENT.domain, text: 'Catálogo com mármores, quartzitos e porcelanatos para bancadas e paredes.', img: 'calacatta-oro'},
   {kind: 'site', title: 'Revestimentos cerâmicos para cozinha – Ateliê', url: 'atelieceramico.com.br', text: 'Modelos, cores e formatos para cozinhas modernas.', img: 'metro-salvia'},
   {kind: 'guide', title: 'Como escolher a bancada ideal', url: 'casaeprojeto.com.br › guia', text: 'Granito, quartzito ou mármore? Compare resistência e manutenção.', img: 'taj-mahal'},
   {kind: 'catalog', title: 'Porcelanatos grandes formatos', url: 'revestirmais.com.br', text: 'Peças de 120×120 cm com acabamento acetinado.', img: 'travertino-romano'},
@@ -54,7 +54,7 @@ export const SearchScreen: React.FC<{query: string; typed: number; results: numb
           return (
             <div key={r.title} style={{margin: '0 12px 12px', padding: 14, borderRadius: 16, background: on ? 'rgba(201,166,107,0.1)' : '#16181c', boxShadow: on ? `inset 0 0 0 1.5px rgba(201,166,107,${0.4 + 0.6 * on})` : 'inset 0 0 0 1px rgba(255,255,255,0.05)', opacity: k, transform: `translateY(${(1 - k) * 24}px)`}}>
               <div style={{display: 'flex', alignItems: 'center', gap: 8, fontSize: 12.5, color: '#9ca0aa'}}>
-                <div style={{width: 20, height: 20, borderRadius: 20, background: r.kind === 'lavra' ? LV.panel : '#2a2d33', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 10, color: LV.sand, fontWeight: 700}}>{r.kind === 'lavra' ? 'L' : r.url[0].toUpperCase()}</div>
+                <div style={{width: 20, height: 20, borderRadius: 20, background: r.kind === 'client' ? LV.panel : '#2a2d33', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 10, color: LV.sand, fontWeight: 700}}>{r.kind === 'client' ? 'M' : r.url[0].toUpperCase()}</div>
                 {r.url}
               </div>
               <div style={{display: 'flex', gap: 12, marginTop: 8}}>
